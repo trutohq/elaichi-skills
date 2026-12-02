@@ -1,7 +1,7 @@
 {
   "name": "elaichi",
-  "version": "0.2.0",
-  "description": "Official plugin for Elaichi -- the agent platform for companies. Connect the software your teams already run on, curate toolboxes of MCP tools, and keep every agent inside the access the person it acts for already has.",
+  "version": "0.2.1",
+  "description": "Official plugin for Elaichi -- the agent platform for people and teams. Connect the apps you already use to Claude, ChatGPT, Cursor, Microsoft Copilot, Perplexity, Grok or any MCP client, in one place, and keep every agent inside the access the person it acts for already has.",
   "author": {
     "name": "Elaichi",
     "url": "https://elaichi.ai"

@@ -26,7 +26,7 @@ Settings → Billing shows the countdown; the **elaichi** skill's Plans section 
 ## 2. Connect one account and prove the loop
 
 Do not start with governance. Start by making one thing work end to end,
-because it is the fastest way to find out what your team actually needs.
+because it is the fastest way to find out what you actually need.
 
 Connections → **Add connection** → search for a product you use → sign in with
 it and approve what it asks for. (Connectors is the browse-only catalog; the
