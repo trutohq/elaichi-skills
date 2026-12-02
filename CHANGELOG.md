@@ -20,6 +20,11 @@ Dates are `YYYY-MM-DD`.
 
 ### Changed
 
+- Positioning wording: Elaichi is described as an agent platform for people and
+  teams, worth it for one person across several AI clients, not only for
+  companies. The README, both plugin manifests and the `elaichi` and
+  `elaichi-conventions` skills now say so, and the README notes that Personal
+  is free for one person.
 - `elaichi-mcp`: `run_code`'s per-org cap is now a monthly allowance by plan
   (100 on Personal, 750 on Gold, 1,200 on Black, a trial counting as Black),
   not 1,000 a day; a refused run comes back on the 1st (UTC).

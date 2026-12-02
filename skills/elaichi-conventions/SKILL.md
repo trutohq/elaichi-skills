@@ -5,9 +5,9 @@ description: Elaichi's base facts in one page — production URLs, API token for
 
 # Elaichi conventions
 
-Elaichi is an agent platform for companies. It connects the software a company
-already runs on and lets agents work in those systems, inside the same
-permissions the company already grants its people. One org-wide MCP endpoint,
+Elaichi is an agent platform for people and teams. It connects the apps you
+already use and lets agents work in them, inside the permissions each person
+already has. One MCP endpoint,
 authorized with OAuth, serves Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot and any other MCP client.
 **MCP is how the product is delivered, not what the product is.**
 

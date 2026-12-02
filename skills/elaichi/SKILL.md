@@ -5,9 +5,10 @@ description: Start here for any Elaichi question — what it is, what its words 
 
 # Elaichi
 
-Elaichi is an agent platform for companies. It connects the software a company
-already runs on and lets agents do real work in those systems, inside the same
-permissions the company already grants its people.
+Elaichi is an agent platform for people and teams. It connects the apps you
+already use and lets agents do real work in them, inside the permissions each
+person already has. It is worth it for one person who uses several apps across
+several AI clients, and for teams.
 
 Two things carry the product, and most AI tooling offers only one of them:
 
@@ -16,7 +17,7 @@ Two things carry the product, and most AI tooling offers only one of them:
 - **Restraint** — an agent never getting more access than the person it acts
   for.
 
-The reach is delivered over MCP. One org-wide endpoint, authorized with OAuth,
+The reach is delivered over MCP. One endpoint, authorized with OAuth,
 works with Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot and any other MCP client. **MCP is how the
 product is delivered, not what the product is** — so a question about Elaichi
 is usually a question about access, not about a protocol.
