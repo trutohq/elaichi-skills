@@ -209,6 +209,12 @@ may reach, in a Toolboxes row under Use your connected apps: **Everything I can 
 toolboxes is briefed on each one's skill and can read it as the resource
 `elaichi://toolbox/{id}/skill`.
 
+To build a toolbox for one job from an AI client, use the `build_toolbox_for_job`
+playbook. `elaichi__toolbox__get` returns `advertised_tool_count` (how many
+tools it gives the AI), `all_tools_count` (when known) and `connect_url`. Give
+`connect_url` to people the toolbox is shared with: adding Elaichi in their AI
+app with that address pre-picks the toolbox on the consent screen.
+
 ## Common mistakes
 
 | Mistake | What happens |

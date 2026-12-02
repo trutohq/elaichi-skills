@@ -292,7 +292,7 @@ unmet once they leave.
 
 ## Playbooks and resources on the server
 
-The endpoint ships five MCP prompts. They appear in the client's prompt or
+The endpoint ships six MCP prompts. They appear in the client's prompt or
 slash menu, not in `tools/list`, and only when this grant can call every
 operation they need. Many clients do not show prompts; the sections above are
 the same procedures.
@@ -304,6 +304,7 @@ the same procedures.
 | `audit_access` | Who in the org can reach what |
 | `offboard_member` | Prepare to remove someone safely |
 | `build_shared_toolbox` | Curate tools, freeze parameters, share |
+| `build_toolbox_for_job` | Build a small toolbox for one job, with a skill |
 
 Resources a person can attach: `elaichi://connections` (accounts with their
 exact `connection` labels), `elaichi://connection/{id}`,
