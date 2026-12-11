@@ -166,6 +166,7 @@ Because every call travels through Elaichi:
 - [API reference](https://elaichi.ai/docs/api-reference/overview/introduction)
 - [OpenAPI schema](https://api.elaichi.ai/schema/openapi.json)
 - [App](https://app.elaichi.ai)
+- [Elaichi on Glama](https://glama.ai/mcp/connectors/ai.elaichi/mcp)
 - Support — support@elaichi.ai
 
 ## Changelog
