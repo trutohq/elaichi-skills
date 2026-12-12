@@ -28,6 +28,10 @@ Dates are `YYYY-MM-DD`.
 - `elaichi-mcp`: `run_code`'s per-org cap is now a monthly allowance by plan
   (100 on Personal, 750 on Gold, 1,200 on Black, a trial counting as Black),
   not 1,000 a day; a refused run comes back on the 1st (UTC).
+- `elaichi-mcp`: results now say that Gemini's web app, which fails on a large
+  answer, loses rows from a connected tool's result or a `run_code` reply over
+  about 28,000 characters as sent, and that `elaichi_note` says what was kept.
+  Every other client still keeps its rows.
 - `elaichi-mcp`: a tool's file argument now teaches one source order. A
   `file_…` already in hand or downloaded from the app, then `file.create` for
   text you wrote, then the client's automatic upload (`file.upload_link` with a
