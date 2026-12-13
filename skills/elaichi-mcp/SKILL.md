@@ -205,7 +205,11 @@ arrays at 200 items, objects at 200 keys, depth 8. A whole result is also kept
 under 30,000 characters where it can be: long prose is shortened, and
 `elaichi_note` says so. Links, ids, cursors, tokens and other plain-ASCII
 strings without spaces are never shortened this way, and rows are never
-dropped. A result that is still large carries only the note. Any cut sets
+dropped. A result that is still large carries only the note. Gemini's web
+app fails on a large answer, so there a connected tool's result or a
+`run_code` reply over about 28,000 characters as sent loses rows too (at
+worst only a JSON `preview` stays), and `elaichi_note` says what was kept and
+how to get the rest. Any cut sets
 `elaichi_truncated: true` as the result's first key. A vendor's own
 `truncated` field is unrelated.
 
