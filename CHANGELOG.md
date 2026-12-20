@@ -14,6 +14,11 @@ Dates are `YYYY-MM-DD`.
 
 ### Added
 
+- `elaichi-automations`: the `decide` step, which asks the organization's
+  decision model yes/no, pick-one and score questions about a piece of data,
+  once or for each item of a list, with its answers ready for a `branch`.
+  The step table, the definition reference and when to choose it over `agent`.
+
 - Perplexity and Grok (grok.com and Grok Bot) as AI clients: setup steps in
   `elaichi-clients` and its per-client reference, rows in the app map and the
   first hour, and in every client list.

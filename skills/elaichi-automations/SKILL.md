@@ -119,8 +119,9 @@ A full example, call by call: [Worked example](./references/worked-example.md).
   `"\"Done\""` sends `Done`; an unquoted `Done` is read as a field name.
 - **A connected tool's result is an envelope.** Read it as
   `steps.<key>.result`, not `steps.<key>`. An `agent` step's answer is at
-  `steps.<key>.output`. Check `output_example` in `automation.schema`, or the
-  dry run, rather than guessing.
+  `steps.<key>.output`. A `decide` step's answers are at
+  `steps.<key>.<question>`. Check `output_example` in `automation.schema`, or
+  the dry run, rather than guessing.
 - **Steps run in order**, not as a graph. There is no `depends_on`. Use
   `parallel`, `foreach` with `concurrency`, or `branch` for anything else.
 - **Declare your scope.** `toolboxes` lists stored toolbox ids (`tbx_…`)
@@ -161,11 +162,13 @@ Use the vendor's webhook into a `webhook` trigger, or poll on a `cron`.
 | Keep records | `collection.upsert`, `collection.query`, `collection.aggregate`, `collection.sync` |
 | Ask a person | `approve` |
 | Tell people | `notify` (Slack or email), `slack.reply`, `member.lookup`, `file.write` |
-| Think | `agent` (the only step that calls a model), `knowledge.search`, `knowledge.write` |
+| Think | `decide` (yes/no, pick-one and score questions to the organization's decision model), `agent` (a model that can call tools), `knowledge.search`, `knowledge.write` |
 | Call other workflows | `automation.call` |
 
 Reach for `map_fields`, `parallel` and `collection.sync` before a `code` step
-or a hand-built loop.
+or a hand-built loop. Reach for `decide` before `agent` when the step only
+classifies (is this email urgent, which team owns it): it is one short call,
+far cheaper, and a `branch` reads its answer directly.
 
 No step reaches a website: web access was removed. An older workflow with a
 `fetch` step, an agent step that lists `web_fetch`, or a `web` block fails
