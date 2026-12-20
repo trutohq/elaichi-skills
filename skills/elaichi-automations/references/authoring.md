@@ -184,11 +184,14 @@ It is one short call with no tools, so it costs a small part of an `agent` step.
   warning on the run. Every question then needs a `default`.
 - `items` asks the same questions about each item of a list (at most 100), with
   `item` and `index` in `state`. The answers are at `steps.<key>.results`, in
-  order. A retry asks only the items that got no answer.
+  order. A retry asks only the items that got no answer. With `use_defaults`,
+  an item the model declines or answers out of shape gets the defaults, and
+  the other items are still asked.
 - Inside a `foreach`, a `decide` step asks once for each item of the loop.
 - Each call counts toward the workflow's daily token budget, the same budget
-  `agent` steps use; a spent budget fails the step with
-  `decide_daily_budget_exceeded` before it asks anything.
+  `agent` steps use. A spent budget stops the step before it asks anything:
+  it fails with `decide_daily_budget_exceeded`, or, with `use_defaults`, the
+  items not yet answered get the defaults.
 - A dry run makes the real call.
 
 Errors: `decide_no_model` (no decision model in Settings, or the pinned one was
