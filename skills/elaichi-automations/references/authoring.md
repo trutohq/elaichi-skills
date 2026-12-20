@@ -139,9 +139,67 @@ in total.
 
 | Type | Key fields | Notes |
 |---|---|---|
-| `agent` | `instructions`, `input`, `tools`, `output_schema`, `allow_writes`, `knowledge`, `budget`, `model` | The only step that calls a model. `output_schema` is required. Tools are read-only unless `allow_writes`, which needs Manage. Answer at `steps.<key>.output`. |
+| `decide` | `state`, `questions`, `model`, `if_unanswered`, `items` | Asks the organization's decision model typed questions about `state`. Answers at `steps.<key>.<question>`. |
+| `agent` | `instructions`, `input`, `tools`, `output_schema`, `allow_writes`, `knowledge`, `budget`, `model` | A model that can call tools. `output_schema` is required. Tools are read-only unless `allow_writes`, which needs Manage. Answer at `steps.<key>.output`. |
 | `knowledge.search` | `knowledge_base_ids`, `query`, `limit` | |
 | `knowledge.write` | `knowledge_base_id`, `title`, `body`, `external_key` | |
+
+#### The `decide` step
+
+A `decide` step sends `state` (a JSONata expression: the email, the ticket, the
+row) to the organization's decision model in Settings → **AI models** (a
+classifier model, such as TypeSafe's Jev or Clef), with 1 to 16 named questions.
+It is one short call with no tools, so it costs a small part of an `agent` step.
+
+```json
+{
+  "key": "triage",
+  "type": "decide",
+  "label": "Triage the email",
+  "state": "steps.read.result.snippet",
+  "questions": {
+    "urgent": { "type": "noul", "instructions": "Does this email need an answer today?", "default": 0 },
+    "team": { "type": "choice", "instructions": "Which team should answer?", "criteria": { "sales": "buying or pricing", "support": "a problem with the product" }, "default": "support" },
+    "size": { "type": "score", "instructions": "How large is the request?", "criteria": ["small", "medium", "large"] }
+  }
+}
+```
+
+| Question type | `criteria` | Answer at `steps.<key>.<question>` |
+|---|---|---|
+| `noul` (yes/no) | Optional `{ "true": "...", "false": "..." }` | The probability of yes, 0 to 1. Branch on `> 0.5`, or higher for a careful filter. |
+| `choice` (pick one) | 2 to 50 options: `{ "<option>": "<what it means>" }` | The option picked. |
+| `score` | 2 to 10 levels, lowest first | The score, from 0 to the last level (it can fall between two levels). |
+
+- Question names are letters, digits and `_`, and cannot be `answered`,
+  `reason`, `details`, `model`, `usage` or `results`.
+- `steps.<key>.details.<question>` holds each full answer (a choice's
+  confidence and every option's probability). `steps.<key>.answered` says
+  whether the model answered.
+- `model` pins one decision model, as `<provider>:<model id>`. Leave it out to
+  use the organization's default decision model when the step runs.
+- `if_unanswered`: `fail` (the default) fails the step when the model gives no
+  answer. `use_defaults` fills every question's `default` instead, sets
+  `answered` to false with the `reason`, and records a `decide_defaults_used`
+  warning on the run. Every question then needs a `default`.
+- `items` asks the same questions about each item of a list (at most 100), with
+  `item` and `index` in `state`. The answers are at `steps.<key>.results`, in
+  order. A retry asks only the items that got no answer. With `use_defaults`,
+  an item the model declines or answers out of shape gets the defaults, and
+  the other items are still asked.
+- Inside a `foreach`, a `decide` step asks once for each item of the loop.
+- Each call counts toward the workflow's daily token budget, the same budget
+  `agent` steps use. A spent budget stops the step before it asks anything:
+  it fails with `decide_daily_budget_exceeded`, or, with `use_defaults`, the
+  items not yet answered get the defaults.
+- A dry run makes the real call.
+
+Errors: `decide_no_model` (no decision model in Settings, or the pinned one was
+removed), `decide_key_rejected` (the provider refused the key),
+`decide_unavailable` (no answer in time, or the provider is busy; a step
+`retry` helps), `decide_refused` and `decide_bad_answer` (the provider refused
+the question or answered out of shape), `decide_state_too_large` (more than
+200,000 characters) and `decide_too_many_items`.
 
 An agent's budget defaults to 8 turns, 20 tool calls, 200,000 tokens and 300
 seconds. Publishing one needs the organization's Agent to be on, and its model
