@@ -23,7 +23,7 @@ one of three groups:
 |---|---|---|
 | **Published** | Yes | Yes. This is the API. |
 | **Internal** — the console's own screens, browser redirects, inbound webhooks, staff tools | No | No. Its URLs can change without notice. |
-| **Black-plan** — workflows, approvals, collections, dashboards and public links, knowledge, apps, spend | No, not yet | Only if the organization is on Black (trial included), and expect changes. See [Endpoints](./references/endpoints.md#black-plan-families-not-in-the-schema). |
+| **Black-plan** — agents, workflows, approvals, collections, dashboards, knowledge, spend | Yes | Yes, when the organization is on Black (trial included); on other plans they refuse. See [Plans and sessions](./references/endpoints.md#plans-and-sessions). |
 
 Paths are unversioned — `/connection`, not `/v1/connection`. An unknown path
 asked for with `Accept: text/markdown` answers a short Markdown page that
@@ -274,7 +274,7 @@ read-only, and every change, share or transfer call refuses them.
 
 | Document | Topics |
 |---|---|
-| [Endpoints](./references/endpoints.md) | Every published route by area, with the permission each needs, plus the Black-plan families |
+| [Endpoints](./references/endpoints.md) | Every published route by area, generated from the schema, with who may call it. Long: search it for the path or word you need |
 | [Patterns](./references/patterns.md) | Paging, server-side search, capability fields, error handling, retries, and tokens in code |
 
 ## Companion skills

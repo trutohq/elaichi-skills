@@ -23,7 +23,27 @@ Dates are `YYYY-MM-DD`.
   `elaichi-clients` and its per-client reference, rows in the app map and the
   first hour, and in every client list.
 
+- `scripts/generate-endpoints.mjs`, which writes the operation lists in
+  `elaichi-api/references/endpoints.md` from the published OpenAPI
+  description, and `--check`, which fails when the file is not what the spec
+  gives. `scripts/endpoint-notes.json` carries the access rules the spec's
+  descriptions leave out, per operation, and `scripts/endpoint-ignored.json`
+  the sentences that use a word of access without saying who may call. Any
+  other such sentence is printed, and `scripts/generate-endpoints.test.mjs`
+  fails when one is missing.
+
 ### Changed
+
+- `elaichi-api` endpoint list: every published operation, one section per area
+  in the spec's order, each line with the spec's summary and the sentences of
+  its description that speak of access; removed operations say what they
+  answer now. Agents, workflows, collections, dashboards, knowledge and spend
+  are published now, so the "not in the schema yet" table is gone and a "Plans
+  and sessions" section says which routes need Black and which need a
+  signed-in person.
+- Corrected: API token and SCIM token management, billing checkout and
+  portal, the pending access request count and the organization security
+  summary are internal and no longer listed.
 
 - Positioning wording: Elaichi is described as an agent platform for people and
   teams, worth it for one person across several AI clients, not only for
