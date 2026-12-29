@@ -51,5 +51,8 @@ if (missing.length) {
   console.error('\nPublished but missing from endpoints.md:')
   for (const op of missing) console.error(`  ${op}`)
 }
-if (extra.length || missing.length) process.exit(1)
+if (extra.length || missing.length) {
+  console.error('\nThe lists are generated. Run: node scripts/generate-endpoints.mjs')
+  process.exit(1)
+}
 console.log('endpoints.md matches the published spec.')
