@@ -259,14 +259,14 @@ it:
 | An agent's own rules and its **Without asking** setting | On the agent's workflows only. A new agent asks before it changes or sends anything in a connected app; reads do not ask. Slack messages and emails sent through Elaichi go out unless a rule holds them. The payment policy and the organization's rules apply to these workflows too. |
 
 When none of these applies, a step that sends, changes or deletes something
-runs without asking.
+runs without asking. No operation lists the organization's rules, so do not
+promise that a step will run unasked: say that the payment policy and the rules
+can still stop it.
 
-To see what the rules do today, call `automation.dry_run`. A write or
+To see what the rules would do today, call `automation.dry_run`. A write or
 destructive tool step that a rule would stop carries `rule` in its output, with
-the `outcome`: `ask`, `wait` or `block`. This is a preview, not a promise: a dry
-run acts as the caller, and rules can change before the real run. No operation
-lists the organization's rules. So do not promise that a step will run unasked:
-say that the payment policy and the rules can still stop it.
+the `outcome`: `ask`, `wait` or `block`. The real run can differ: a dry run acts
+as the caller, and rules can change.
 
 An `approve` step covers the steps after it only when it always stops the run
 without a yes: no `run_if`, and `error_handling: fail`, `on_reject: stop` and
