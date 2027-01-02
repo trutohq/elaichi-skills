@@ -75,7 +75,7 @@ feature: the workflow family (`automation:*`, `collection:*`, `dashboard:*`,
 | Permission | Meaning |
 |---|---|
 | `billing:view` (View billing) | See plan, subscription and billable-seat details. |
-| `billing:manage` (Manage billing) | Start checkout and manage the subscription. |
+| `billing:manage` (Manage billing) | Start checkout, manage the subscription and set the monthly usage budget. |
 
 ### Connectors
 
@@ -124,7 +124,7 @@ connection stays private from every permission holder, Org Owner included.
 | `restriction:override` (Override restrictions) | Also needed for a rule aimed at one member. |
 | `audit:view` (View audit log) | See every event in the organization. Without it, everyone still sees their own activity. |
 | `spend:view` (View spend and usage) | See usage meters, limits and payment caps. |
-| `spend:manage` (Manage usage limits and payment caps) | Set, change and remove usage limits and payment caps. |
+| `spend:manage` (Manage usage limits and payment caps) | Set payment approvals, payment caps and a workflow's run-time limit. Not the usage budget, which needs `billing:manage`. |
 
 ### Tool execution and assistant
 
@@ -157,7 +157,7 @@ connection stays private from every permission holder, Org Owner included.
 | Permission | Meaning |
 |---|---|
 | `automation:create` | Create workflows, and edit, run, publish a read-only version of, or delete the ones you own or can edit. |
-| `automation:publish` | Publish any version of workflows you own or can edit, including ones that write, delete, or start from a webhook or Slack message. Destructive steps still need an `approve` step before them. |
+| `automation:publish` | Publish any version of workflows you own or can edit, including ones that write, delete, or start from a webhook or Slack message. A destructive step with no `approve` step before it gives a warning, not a refusal. |
 | `automation:share` | Share workflows. |
 | `automation:manage` | Everything above, plus reach workflows beyond the ones you own or can edit. |
 | `collection:create` / `collection:share` / `collection:manage` | Create collections; share them; change the schema or settings of ones you can edit. |

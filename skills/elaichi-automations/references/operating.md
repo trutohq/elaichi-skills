@@ -126,17 +126,28 @@ can be given to the sender before the first publish.
 
 ## Usage limits
 
-Admins can cap runs, steps, tool calls, agent tokens, fetches and
-notifications. A run that meets a limit waits until the limit resets or is
-raised, or fails with `usage_limit_reached`.
+Two limits can hold a workflow's runs. Both are set in the console; no operation
+changes them.
+
+| Limit | Where | Who can set it |
+|---|---|---|
+| One workflow's run time a month, in minutes | The workflow → **Details** tab → Usage → **Set a limit** | `spend:manage` |
+| The organization's monthly usage budget, on paid Black only | **Settings → Billing** → Usage budget | `billing:manage` |
+
+At its own limit, only that workflow waits. At the budget, new runs wait or
+nothing stops, whichever the budget says. A held run waits until the limit
+resets or is raised, or fails with `usage_limit_reached`.
 
 - `automation.usage.get` (`period`: `day` or `month`) shows one workflow's
   use against its limits, with `hit` when a limit is holding runs. Say in plain
   words what is held and until when.
-- Limits are changed in **Governance → Spend** in the console. No operation
-  changes them.
+- Older limits on runs, steps, tool calls, agent tokens, fetches or
+  notifications may still be listed. Once the organization bills by use they
+  show `active: false`, and neither hold runs nor alert.
 
-The plan sets a floor under these. Black includes 1,000 run minutes and 1
+Guide: [Spend and payment approvals](https://elaichi.ai/docs/guides/settings/spend-and-payment-approvals#limit-your-black-usage)
+
+The plan sets what is included. Black includes 1,000 run minutes and 1
 GB-month of storage a month; beyond that a paid Black organization is billed
 $0.02 per run minute and $5 per GB-month. A trial has no billing, so it stops at
 the allowance instead until Black is bought.
@@ -169,8 +180,8 @@ The person's consent decides which operations your connection may call:
 - `automation.run`, `automation.dry_run`, `automation.publish`,
   `automation.enable` and `automation.session.continue` reach connected tools,
   so they also need connected-tool access.
-- A connection limited to chosen toolboxes can run or publish only an
-  workflow whose steps stay inside those toolboxes. A `call_synthetic_tool`
+- A connection limited to chosen toolboxes can test, publish, turn on or run
+  only a workflow whose steps stay inside those toolboxes. A `call_synthetic_tool`
   step is refused on such a connection.
 
 See **elaichi-mcp** for reading a scope refusal.

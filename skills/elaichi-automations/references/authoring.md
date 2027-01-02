@@ -239,20 +239,28 @@ Each save works out the draft's **tier** from its steps: the worst step wins.
 |---|---|---|
 | `read` | Reads only | `automation:create` or `automation:manage`, with edit access |
 | `write` | Any write tool or `notify` | Also `automation:publish` (every Member holds it) or `automation:manage` |
-| `destructive` | Any destructive tool | The same, and an `approve` step gating each destructive step |
+| `destructive` | Any destructive tool | The same as `write`. A destructive step with no approval before it gives a warning, not an error |
 | `null` | Elaichi cannot tell yet | Cannot publish. Finish the steps. |
 
 A webhook or Slack trigger also needs `automation:publish` or
 `automation:manage` to publish, whatever the tier, because it lets the outside
 world start a run.
 
-The gating `approve` step must have no `run_if`, `error_handling: fail`,
-`on_reject: stop` and `on_expire: fail`.
+An `approve` step covers the steps after it only when it always stops the run
+without a yes: no `run_if`, and `error_handling: fail`, `on_reject: stop` and
+`on_expire: fail` (or those three left out). One inside a branch or a loop
+covers only the steps in that branch or loop.
 
 ## Issues
 
 Every save, validate and publish answers with `issues`: `{ severity, step,
 field, message }`. Errors block publishing, never saving.
+
+`destructive_step` is a warning on a step that can delete data with no approval
+before it. It never blocks. It also shows on a tool whose server does not say
+what it does, because Elaichi treats that tool as able to delete; the message
+says which. Keep the step if every run is safe unattended, or put an `approve`
+step that covers it (above) before it.
 
 Best-practice warnings carry a `bp_` code and a `fix`. They never block. The
 ones you will meet most:

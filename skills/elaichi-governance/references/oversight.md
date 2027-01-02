@@ -100,7 +100,7 @@ approver.
 |---|---|
 | **An MCP client** (Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot and others) | The scopes the person granted on Elaichi's consent screen are the standing approval. Elaichi adds no per-call prompt over MCP. Any per-call confirmation is the client's own. |
 | **The Elaichi agent** | Writes stop at an approval card (Deny, Always allow, Allow once). Deletes ask every time. In Slack, the card goes to the requester's direct message with only Approve and Deny. |
-| **A workflow** | A destructive step must have an `approve` step before it. Approvers decide in the **Approvals** inbox, by email, or in Slack; a gated destructive step is approved in the console only. See [elaichi-automations](../../elaichi-automations/SKILL.md). |
+| **A workflow** | It runs exactly as built, so a step waits for a person only where its author put an `approve` step before it. A destructive step without one gives a warning and can still be published. Approvers decide in the **Approvals** inbox or in Slack, and the email links to the inbox. An approval in front of a destructive step or a payment is given in Elaichi only. See [elaichi-automations](../../elaichi-automations/SKILL.md). |
 
 What an admin can use today to hold AI clients back:
 
@@ -116,16 +116,26 @@ approved.
 
 ## Spend
 
-Spend is a Governance tab that appears only where the organization has
-workflows turned on.
+Spend has no Governance tab. Its controls sit where they are used, and only
+where the organization has workflows turned on:
+
+| Control | Where | Who can change it |
+|---|---|---|
+| **Payment approvals**: when a workflow's payment needs one or two approvals, who approves, and which tools count as payments | **Settings → Payment approvals** | `spend:manage` |
+| **Spend caps**: the most workflows can pay per period and per payment | **Settings → Payment approvals** | `spend:manage` |
+| **One workflow's run time** a month, in minutes | The workflow → **Details** tab → Usage → **Set a limit** | `spend:manage` |
+| **Usage budget** for the month, with emails at 50%, 80% and 100%; paid Black only | **Settings → Billing** | `billing:manage` |
+
+Org Owner and Billing Admin hold both permissions. An Org Admin holds
+`spend:manage` only, so they cannot set the budget. Seeing payment approvals and
+caps needs `spend:view`, and changing them also asks the person to confirm it is
+them. AI surfaces only read all of these.
+
+Older limits on runs, steps, tool calls, agent tokens, fetches or notifications
+may still be listed. They do nothing once the organization bills by use.
+
+Guide: [Spend and payment approvals](https://elaichi.ai/docs/guides/settings/spend-and-payment-approvals)
 
 Web access was removed: Elaichi no longer fetches websites, and its
 Governance tab and policy are gone. A restriction rule made earlier for web
 access lists as **Web access (removed)** and can still be deleted.
-
-**Spend** (**Governance → Spend**) has usage meters, usage limits (a hard limit
-plus alert percentages, organization-wide or per workflow), and payment
-controls: a payment policy that sets when a payment needs one or two approvals,
-and payment caps per period and per transaction. Reading needs `spend:view`,
-changing needs `spend:manage`, and changing payment settings also asks the person
-to confirm it is them. AI surfaces only read them.

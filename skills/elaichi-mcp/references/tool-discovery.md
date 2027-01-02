@@ -280,7 +280,7 @@ return r.result.length
   `.restriction` says how to ask for access — do not retry it.
 - Plain JavaScript only: no TypeScript, imports or `fetch`. `atob`,
   `TextDecoder` and `JSON` are there.
-- Per run: 50 tool calls and 30 seconds. Per org: 20 runs a minute, and each
+- Per run: 50 tool calls and 330 seconds. Per org: 20 runs a minute, and each
   UTC month 100 runs on Personal, 750 on Gold and 1,200 on Black (a trial
   counts as Black). Each call inside a run also counts against the MCP rate limit.
 

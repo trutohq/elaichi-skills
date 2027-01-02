@@ -40,7 +40,7 @@ A toolbox appears for that connection immediately. Nothing to publish.
 
 ## 3. Connect your own AI client
 
-Click the **Connect** row under the sidebar's list and copy the endpoint. Add
+Click **Connect your AI** at the bottom of the sidebar and copy the endpoint. Add
 it to [Claude](https://elaichi.ai/docs/guides/mcp-servers/claude),
 [ChatGPT](https://elaichi.ai/docs/guides/mcp-servers/chatgpt),
 [Perplexity](https://elaichi.ai/docs/guides/mcp-servers/perplexity),
@@ -95,9 +95,10 @@ Roles are exclusive — one each. The common shape:
 - **Org Admin** for a second pair of hands on everything but billing.
 - **Auditor** for compliance — read-only everywhere, and a free seat.
 
-Two ways to skip invites entirely: **verify your email domain** so colleagues
-auto-join with a default role, or set up **SCIM** so your directory creates,
-updates and deactivates members for you.
+Two ways to skip invites entirely: **verify your email domain**, so
+Elaichi offers your organization to colleagues who sign in with that email and
+they choose to join, with a default role; or set up **SCIM** so your directory
+creates, updates and deactivates members for you.
 
 ## 6. Curate, once you know what people actually do
 
@@ -135,8 +136,9 @@ the sidebar. On Personal or Gold they do not, and the way in is Settings →
 Billing.
 
 Start small: one workflow that reads, on a schedule, writing to one
-collection. Add writes, and the approval in front of anything that deletes,
-once the reads look right. The **elaichi-automations** and **elaichi-data**
+collection. Add writes once the reads look right, and put an approval in front
+of anything that sends, changes or deletes something: Elaichi does not add one
+for you. The **elaichi-automations** and **elaichi-data**
 skills carry the detail.
 
 ## What to check when it does not work

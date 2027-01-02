@@ -114,7 +114,9 @@ When asked to do one, say what needs doing and point to the screen (most are in
   approval. Elaichi adds no per-call prompt over MCP.
 - **The Elaichi agent**: writes stop at an approval card, and deletes ask every
   time.
-- **Workflows**: every destructive step needs an `approve` step before it.
+- **Workflows**: a workflow runs exactly as built. A step asks a person only
+  where its author put an `approve` step before it. A destructive step without
+  one gives a warning and can still be published.
 
 There is no admin-written rule today that pauses a whole class of AI client
 writes for an approver. To hold clients back, use restrictions and consent
@@ -142,8 +144,8 @@ work on every plan. Details: [Oversight](./references/oversight.md).
 ## SSO, SCIM, domains and offboarding
 
 - **Verified domains** (**Settings → Domains**, `org:manage`): prove an email
-  domain by DNS TXT record. New users on it can auto-join, and it can route to
-  an SSO connection.
+  domain by DNS TXT record. People who sign in with that email can choose to
+  join without an invite, and the domain can route to an SSO connection.
 - **SSO** (**Settings → SSO and SCIM**, `sso:manage`; Gold or Black): SAML or OIDC. **Enforced**
   SSO refuses every other sign-in method for addresses on its verified domain.
   Removing the domain switches enforcement off.

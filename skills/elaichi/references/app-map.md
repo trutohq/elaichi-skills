@@ -19,7 +19,7 @@ Workflows switch is on. New organizations start with it on.
 |---|---|
 | Organization switcher | Top of the sidebar |
 | Profile menu, sign out | Bottom of the sidebar |
-| Connect an AI client | The **Connect** row under the sidebar's list (**Connect an AI client** when the workflow platform is on) |
+| Connect an AI client | **Connect your AI**, at the bottom of the sidebar |
 | Command palette — navigate *and* create | **⌘K** / **Ctrl+K** |
 | Show/hide sidebar | **⌘B** |
 | Guide for the page you are on | **Help** in the header |
@@ -82,24 +82,26 @@ the **elaichi-clients** skill.
 
 ## Workflow platform
 
-All of these are *workflow platform* screens. There are no docs guides for
-them yet; the **elaichi-automations** and **elaichi-data** skills carry the
-detail.
+All of these are *workflow platform* screens. The guides cover the screens; the
+**elaichi-automations** and **elaichi-data** skills carry the detail an agent
+needs.
 
-| Task | Where |
-|---|---|
-| See and build workflows | **Workflows** (`/automations`) → **New workflow**, which starts from a sentence |
-| Open one workflow, its runs and settings | `/automations/<id>` |
-| Review and publish a version | `/automations/<id>/publish` |
-| Read one run, step by step | `/automations/<id>/runs/<runId>` |
-| Follow a session across runs | `/automations/<id>/sessions/<sessionId>` |
-| Approve or reject a paused step | **Approvals** (`/approvals`), with a badge counting what waits on you |
-| Store and edit records | **Collections** (`/collections`, one at `/collections/<id>`, a table at `/collections/<id>/tables/<tableKey>`) |
-| Build and view dashboards | **Dashboards** (`/dashboards` → **New dashboard**, one at `/dashboards/<id>`) |
-| Edit a dashboard by hand | `/dashboards/<id>/edit` |
-| Turn public dashboard links on or off | Settings → Organization → Workflows → **Public links** |
-| Keep documents agents search | **Knowledge** (`/knowledge` → **New knowledge base**, one at `/knowledge/<id>`) |
-| See usage, set limits and payment controls | Governance → **Spend controls** (Usage, Limits, Payments) |
+| Task | Where | Guide |
+|---|---|---|
+| See and build workflows | **Workflows** (`/automations`) → **New workflow**, which starts from a sentence | [Build a workflow](/guides/workflows/build-a-workflow) |
+| Open one workflow, its runs and settings | `/automations/<id>` | [Build a workflow](/guides/workflows/build-a-workflow) |
+| Review and publish a version | `/automations/<id>/publish` | [Build a workflow](/guides/workflows/build-a-workflow) |
+| Read one run, step by step | `/automations/<id>/runs/<runId>` | [Read a run](/guides/workflows/read-a-run) |
+| Follow a session across runs | `/automations/<id>/sessions/<sessionId>` | — |
+| Approve or reject a paused step | **Approvals** (`/approvals`), with a badge counting what waits on you | [Approve a request](/guides/workflows/approve-a-request) |
+| Limit one workflow's run time each month | The workflow → **Details** tab → Usage → **Set a limit** | [Spend and payment approvals](/guides/settings/spend-and-payment-approvals) |
+| Store and edit records | **Collections** (`/collections`, one at `/collections/<id>`, a table at `/collections/<id>/tables/<tableKey>`) | [Collections](/guides/data/collections) |
+| Build and view dashboards | **Dashboards** (`/dashboards` → **New dashboard**, one at `/dashboards/<id>`) | [Dashboards](/guides/data/dashboards) |
+| Edit a dashboard by hand | `/dashboards/<id>/edit` | [Dashboards](/guides/data/dashboards) |
+| Turn public dashboard links on or off | Settings → Organization → Workflows → **Public links** | [Dashboards](/guides/data/dashboards) |
+| Keep documents agents search | **Knowledge** (`/knowledge` → **New knowledge base**, one at `/knowledge/<id>`) | [Knowledge](/guides/data/knowledge) |
+| Set payment approvals and spend caps | Settings → **Payment approvals** (`/settings?tab=payments`) | [Spend and payment approvals](/guides/settings/spend-and-payment-approvals) |
+| See usage and set the monthly usage budget | Settings → **Billing** (`/settings?tab=plan`). The budget is for paid Black only | [Spend and payment approvals](/guides/settings/spend-and-payment-approvals) |
 
 A public dashboard link opens at `https://app.elaichi.ai/p/<token>` with no
 sign-in.
@@ -117,8 +119,8 @@ allow.
 |---|---|---|
 | Allow or block connectors and tools | Governance → **Restrictions** (`/governance/restrictions`) | [Set restrictions](/guides/governance/set-restrictions) |
 | See who did what | Governance → **Audit log** (`/governance/audit-logs`) — shown as **Your activity** to people without audit permission | [Read the audit log](/guides/governance/read-the-audit-log) |
-| Ask for access to something you were refused | The refusal itself, or Governance → **Access requests** | — |
-| Approve or deny someone's access request | Governance → **Access requests** (`/governance/access-requests`), with a badge on the sidebar row | — |
+| Ask for access to something you were refused | The refusal itself, or Governance → **Access requests** | [Access requests](/guides/governance/access-requests) |
+| Approve or deny someone's access request | Governance → **Access requests** (`/governance/access-requests`), with a badge on the sidebar row | [Access requests](/guides/governance/access-requests) |
 | Forward events to your own tooling | Settings → Logging | [Forward audit events](/guides/settings/logging) |
 
 ## Settings → People
@@ -142,9 +144,10 @@ sections are `/settings?tab=<value>`.
 |---|---|---|---|
 | Organization | `organization` | Name, logo, slug, data region, organization id; the org's two-factor requirement and Elaichi support access; the Workflows switch where offered; deleting the organization | [Organization profile](/guides/settings/organization-profile) |
 | People | — | Its own pages, above | [Invite and manage people](/guides/members/invite-and-manage-people) |
-| Billing | `plan` | The three plans, the trial countdown, Personal's limits as they fill, subscription and payment, upgrade from Gold to Black | [Manage billing](/guides/settings/billing) |
+| Billing | `plan` | The three plans, the trial countdown, Personal's limits as they fill, subscription and payment, upgrade from Gold to Black, and the monthly usage budget on paid Black | [Manage billing](/guides/settings/billing) |
+| Payment approvals | `payments` | Which workflow payments wait for a person, who approves them, which tools count as payments, and spend caps. *Workflow platform*; needs `spend:view` | [Spend and payment approvals](/guides/settings/spend-and-payment-approvals) |
 | SSO and SCIM | `sso` | SAML or OIDC, enforcing it, SCIM users and groups, group-to-role mapping | [Set up single sign-on](/guides/settings/single-sign-on), [SCIM provisioning](/guides/sso/scim-provisioning) |
-| Domains | `domains` | Prove you own an email domain so colleagues auto-join | [Verify a domain](/guides/settings/verify-a-domain) |
+| Domains | `domains` | Prove you own an email domain so colleagues can choose to join without an invite | [Verify a domain](/guides/settings/verify-a-domain) |
 | API tokens | `tokens` | Tokens for scripts and integrations | [Create API tokens](/guides/settings/api-tokens) |
 | AI models | `assistant` | AI provider keys and models for the Elaichi Agent and workflow agent steps. Black only | [Get an AI provider key](/guides/settings/ai-provider-keys) |
 | Slack | `slack` | Connect a Slack workspace so people can tag `@Elaichi`. Black only | — |
@@ -152,7 +155,7 @@ sections are `/settings?tab=<value>`.
 | Logging | `logging` | Forward audit events to Datadog (Splunk and Microsoft Sentinel are listed as coming soon). A Black feature, so it shows a lock on Personal and Gold | [Forward audit events](/guides/settings/logging) |
 | Security | `security` | Your own two-factor and passkeys | [Secure your account](/guides/settings/security) |
 | Connected apps | `connected-apps` | The AI clients you authorized, what they reach, and which toolboxes each may use (one app at `/settings/connected-apps/<id>`) | [Connected apps](/guides/settings/connected-apps) |
-| Files | — | Files your tool calls produced (`/settings/files`) | — |
+| Files | — | Files you uploaded and files your tool calls produced (`/settings/files`) | [Files](/guides/data/files) |
 
 ## Account and sign-in
 
@@ -171,7 +174,7 @@ sections are `/settings?tab=<value>`.
 
 | Task | Where | Guide |
 |---|---|---|
-| Copy your endpoint | The **Connect** row in the sidebar | [How it works](/guides/mcp-servers/how-it-works) |
+| Copy your endpoint | **Connect your AI**, at the bottom of the sidebar | [How it works](/guides/mcp-servers/how-it-works) |
 | Add it to Claude | Claude → Customize → Connectors → **Add custom connector** | [Claude](/guides/mcp-servers/claude) |
 | Add it to ChatGPT | ChatGPT → Plugins → **Add** → **Add custom MCP server** | [ChatGPT](/guides/mcp-servers/chatgpt) |
 | Add it to Perplexity | Perplexity → Plugins → **Add custom** → **Add MCP connector** → **Remote** | [Perplexity](/guides/mcp-servers/perplexity) |

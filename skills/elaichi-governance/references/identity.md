@@ -31,7 +31,7 @@ People join an organization in four ways:
 | Way | Role they get |
 |---|---|
 | **An invite** | The one role the invite names. An invite can also preset up to 50 teams. The inviter must hold every permission in that role. |
-| **Auto-join from a verified domain** | The domain's default role, or Member |
+| **Joining through a verified domain**: Elaichi offers the organization to people who sign in with that email, and each one chooses to join | The domain's default role, or Member |
 | **First SSO sign-in** (just-in-time) | The SSO connection's default role, or Member |
 | **SCIM provisioning** | The default SSO connection's default role, or a group mapping's role, or Member |
 
@@ -47,7 +47,8 @@ People join an organization in four ways:
 Prove you own an email domain with a DNS TXT record
 (`elaichi-domain-verification=<token>`). A verified domain then:
 
-- lets new users with that email **auto-join** with the domain's default role
+- lets people with that email **choose to join** without an invite, with the
+  domain's default role. Nobody is added until they accept
 - can be **linked to one SSO connection**, so sign-ins on that domain use it
 
 **Removing a verified domain switches off enforced SSO for everyone on it.**

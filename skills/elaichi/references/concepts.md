@@ -22,7 +22,7 @@ OAuth grant was approved under. One grant covers exactly one organization;
 reaching a second one takes a second connection from the client.
 
 People arrive four ways: they create the organization, accept an emailed
-invite, join automatically because an admin verified their email domain, or get
+invite, choose to join because an admin verified their email domain, or get
 provisioned by SCIM from the company directory.
 
 ## Connector
@@ -236,7 +236,9 @@ notify people, and pause for **approval**. Each execution is a **run**. A
 with **elaichi-automations**.
 
 **Approval.** An approve step pauses a run until a named approver decides. A
-step that deletes must have an approval in front of it.
+workflow runs exactly as built, so a step that deletes runs without asking
+unless an approve step sits in front of it. Elaichi warns about such a step and
+still lets you publish.
 
 **Collection.** One or more tables of records with typed fields. Workflows
 write rows; people and dashboards read them. Rows keep their history.
@@ -248,6 +250,8 @@ dashboard can publish a read-only copy to a link anyone can open.
 **Knowledge base.** Short documents searched in plain language by people,
 agents and workflow steps. Search is word-based, not semantic.
 
-**Spend controls** live under Governance: they meter usage and set limits.
+**Spend controls** live in three places. Payment approvals and spend caps are in
+Settings → Payment approvals, the monthly usage budget is in Settings → Billing,
+and one workflow's run-time limit is on its Details tab.
 
 Collections, dashboards and knowledge bases are covered by **elaichi-data**.

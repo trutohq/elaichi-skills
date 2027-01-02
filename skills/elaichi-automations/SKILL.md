@@ -91,9 +91,10 @@ Operation `a.b` is MCP tool `elaichi__a__b`.
    result.
 7. **Publish.** `automation.publish` with `id` and `draft_revision`. The AI
    client asks the person to confirm every time. Publishing is refused while
-   the draft has errors, has no tier yet, or has a destructive step with no
-   approval in front of it. Read `can_publish` and `publish_requires` on
-   `automation.get` first.
+   the draft has errors or has no tier yet. A destructive step with no approval
+   in front of it gives a `destructive_step` warning and still publishes, so
+   tell the person which steps run without asking. Read `can_publish` and
+   `publish_requires` on `automation.get` first.
 8. **Turn it on.** **Publishing does not turn anything on.** Tell the person,
    then call `automation.enable`. From then on the triggers fire the published
    version, unattended.
@@ -130,8 +131,9 @@ A full example, call by call: [Worked example](./references/worked-example.md).
 - **People are written literally.** Approvers are fixed users and teams. Slack
   channels and outside email addresses are written in the definition. Only
   organization members may be computed by an expression.
-- **A destructive step needs an `approve` step in front of it**, or the draft
-  cannot be published.
+- **A workflow runs exactly as built.** A step that sends, changes or deletes
+  something does not ask anyone first. Put an `approve` step before it unless
+  the person wants it to run unattended.
 - **Name and describe every step.** People read the graph, not the JSON.
 
 Fields, limits and every step's shape: [Writing a definition](./references/authoring.md).

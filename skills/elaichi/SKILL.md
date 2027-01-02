@@ -91,9 +91,8 @@ trigger; a synthetic tool runs **when an agent calls it**.
 2. **Pick your tools.** Every connection automatically gets a toolbox, so
    there is nothing to do to start. Build a deliberate toolbox when you want
    fewer, better-named tools with some inputs locked down.
-3. **Connect your AI client.** Click **Connect** (labeled **Connect an AI
-   client** when the workflow platform is on) under the sidebar's list, copy
-   the MCP endpoint, and add it to Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot or another MCP
+3. **Connect your AI client.** Click **Connect your AI** at the bottom of
+   the sidebar, copy the MCP endpoint, and add it to Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot or another MCP
    client.
 
 Full walkthrough: [Getting started](https://elaichi.ai/docs/getting-started).
@@ -109,13 +108,13 @@ Full walkthrough: [Getting started](https://elaichi.ai/docs/getting-started).
 | **Toolboxes** | Your toolboxes, plus **Templates** and **Synthetic tools** |
 | **Knowledge** | Knowledge bases. Workflow platform only. |
 | **Workflows**, **Dashboards**, **Collections** | The workflow platform, where it is on |
-| **Governance** | Restrictions, the audit log, access requests — and, with the workflow platform, spend controls |
-| **Settings** | Organization, People, Billing, SSO and SCIM, domains, API tokens, notifications, logging, and your own security, connected apps and files |
+| **Governance** | Restrictions, the audit log, access requests |
+| **Settings** | Organization, People, Billing (with the usage budget), payment approvals where workflows are on, SSO and SCIM, domains, API tokens, notifications, logging, and your own security, connected apps and files |
 
 Full screen-by-screen list, with paths and guides: [App map](./references/app-map.md).
 
-**There is no "MCP servers" area.** The endpoint lives behind the **Connect**
-row — one endpoint, not a list of servers to create.
+**There is no "MCP servers" area.** The endpoint lives behind
+**Connect your AI** — one endpoint, not a list of servers to create.
 
 **An area you lack permission for is hidden, not greyed out.** So a sidebar
 shorter than a colleague's is a roles question (Settings → People) or the

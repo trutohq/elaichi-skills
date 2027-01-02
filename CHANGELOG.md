@@ -45,6 +45,23 @@ Dates are `YYYY-MM-DD`.
   portal, the pending access request count and the organization security
   summary are internal and no longer listed.
 
+- Corrected in every skill that says it:
+  - The sidebar button and its dialog are called **Connect your AI**.
+  - A workflow's destructive step no longer needs an `approve` step before it
+    can be published. It gives a `destructive_step` warning, and the workflow
+    runs exactly as built.
+  - One `run_code` run may take 330 seconds, not 30.
+  - Picking toolboxes for a client limits the tools it runs, not what it reads
+    in Elaichi. `elaichi-clients` has the steps to keep clients apart.
+  - A verified email domain lets people choose to join. It does not add them
+    by itself.
+  - Spend controls are in Settings → Payment approvals, in Settings → Billing
+    and on a workflow's Details tab, each with the permission it needs. They
+    are no longer under Governance.
+  - Approvers decide in Elaichi or in Slack. The email only links there.
+- The app map links the guides for workflows, approvals, runs, collections,
+  dashboards, knowledge, files, access requests and payment approvals.
+
 - Positioning wording: Elaichi is described as an agent platform for people and
   teams, worth it for one person across several AI clients, not only for
   companies. The README, both plugin manifests and the `elaichi` and
