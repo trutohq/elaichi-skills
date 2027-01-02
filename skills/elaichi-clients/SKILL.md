@@ -40,9 +40,8 @@ address. So there is nothing to mint, nothing per toolbox, and nothing per app.
 
 ## Where the endpoint comes from
 
-In [app.elaichi.ai](https://app.elaichi.ai), click the **Connect** row under
-the sidebar's list (**Connect an AI client** when the workflow platform is
-on) and copy the endpoint. Paste it exactly as given.
+In [app.elaichi.ai](https://app.elaichi.ai), click **Connect your AI** at
+the bottom of the sidebar and copy the endpoint. Paste it exactly as given.
 
 It is an OAuth endpoint. There is no API key, no bridge command, and no
 credential anywhere in the URL. Elaichi supports dynamic client registration,
@@ -99,9 +98,29 @@ Continue; **Don't allow** and **Allow** sit at the bottom of the same page.
 - **Everything I can use** — the default. Your toolboxes and system toolboxes
   for every connected app, including ones added later. A **Select all** link in
   the sheet switches back to it.
-- **Only the ones I pick** — one to 50 toolboxes they can use. The client
-  reaches nothing else, including accounts connected later. System toolboxes
-  (one per connection) cannot be picked; build or stamp a toolbox first.
+- **Only the ones I pick** — one to 50 toolboxes they can use. The client runs
+  tools from no other toolbox, including accounts connected later. System
+  toolboxes (one per connection) cannot be picked; build or stamp a toolbox
+  first. This limits what the client runs, not what it reads in Elaichi.
+
+### Keep clients apart
+
+For someone who works for several clients of their own and wants to keep one
+client's accounts and data away from another client's app:
+
+1. Make one toolbox for each client, with only that client's accounts. Leave
+   **Build agents** out of it, because it lets the app build and test agents on
+   any account you own.
+2. Connect the app once for each client. Pick only that client's toolbox.
+3. On the consent screen, tick only **Use your connected apps**.
+
+The toolboxes you pick limit the tools the app runs, not what it reads in
+Elaichi. With **See your organization**, the app can still read the names of
+your other accounts and toolboxes, and saved runs, rows, files, and knowledge.
+With **Make changes**, it can still change Elaichi's own data, such as the rows
+of a collection that sends nothing to an account.
+
+Guide: [Keep clients apart](https://elaichi.ai/docs/guides/settings/connected-apps#keep-clients-apart)
 
 ### Changing it later
 
@@ -148,7 +167,7 @@ them rather than replacing the block.
 ## The first prompt
 
 Once connected, paste this into the client. It is the same prompt the
-**Connect** dialog hands you, and it both confirms the connection and gets the
+**Connect your AI** dialog hands you, and it both confirms the connection and gets the
 person moving:
 
 > Elaichi is connected. List the Elaichi tools you have, then help me connect

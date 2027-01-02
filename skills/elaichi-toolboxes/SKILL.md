@@ -207,7 +207,9 @@ may reach, in a Toolboxes row under Use your connected apps: **Everything I can 
 **Settings → Connected apps → Edit toolboxes** (**Everything I can use** or
 **Only these toolboxes**). A client limited to picked
 toolboxes is briefed on each one's skill and can read it as the resource
-`elaichi://toolbox/{id}/skill`.
+`elaichi://toolbox/{id}/skill`. Picking toolboxes limits the tools the client
+runs, not what it reads in Elaichi: see "Keep clients apart" in
+**elaichi-clients**.
 
 To build a toolbox for one job from an AI client, use the `build_toolbox_for_job`
 playbook. `elaichi__toolbox__get` returns `advertised_tool_count` (how many

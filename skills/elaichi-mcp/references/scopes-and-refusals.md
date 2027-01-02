@@ -57,6 +57,13 @@ server `instructions` name the toolboxes this connection can reach, so read
 them rather than assuming. If none of the chosen toolboxes exists any more,
 the instructions say so: do not conclude the user has nothing connected.
 
+The chosen toolboxes limit the tools the client runs, not what it reads in
+Elaichi. With `mcp:read` it can still read the names of the user's other
+accounts and toolboxes, and saved runs, rows, files and knowledge. With
+`mcp:write` it can still change Elaichi's own data. A person who must keep one
+client's accounts and data away from another client's app ticks only Use your
+connected apps: [Keep clients apart](https://elaichi.ai/docs/guides/settings/connected-apps#keep-clients-apart).
+
 The user changes that reach later from **Settings → Connected apps**, and an
 edit or a full revocation takes effect on the client's **very next call**.
 Settings → Connected apps cannot add a scope. For more scope, the user
@@ -64,7 +71,7 @@ connects Elaichi again from the AI client and allows it on the consent screen.
 
 ## Scopes are the approval
 
-Inside the Elaichi app, the agent can pause a write for the person to approve.
+Inside the Elaichi app, Ask Elaichi can pause a write for the person to approve.
 Over MCP there is nothing to ask through — the call was composed by *your*
 model, in a conversation Elaichi cannot see, and that model could simply claim
 its own approval.

@@ -15,19 +15,19 @@ Guest ⊂ Member ⊂ Team Admin ⊂ People Admin ⊂ Org Admin ⊂ Org Owner
 | Role | Seat | Holds |
 |---|---|---|
 | **Guest** | Free | `connector:view` only (1) |
-| **Member** | Billable | The everyday set (23), listed below |
-| **Team Admin** | Billable | Member plus `team:manage` (24) |
-| **People Admin** | Billable | Team Admin plus `member:manage` (25) |
-| **Org Admin** | Billable | Every permission except `billing:manage` and `org:delete` (56 of 58) |
-| **Org Owner** | Billable | All 58 |
+| **Member** | Billable | The everyday set (26), listed below |
+| **Team Admin** | Billable | Member plus `team:manage` (27) |
+| **People Admin** | Billable | Team Admin plus `member:manage` (28) |
+| **Org Admin** | Billable | Every permission except `billing:manage` and `org:delete` (61 of 63) |
+| **Org Owner** | Billable | All 63 |
 
 **Member** holds: `connector:view`, `connection:create`, `connection:share`,
 `template:create`, `template:share`, `toolbox:create`, `toolbox:share`,
 `team:create`, `tool:execute`, `api_token:create`, `automation:create`,
 `automation:share`, `automation:publish`, `collection:create`,
-`collection:share`, `dashboard:create`, `dashboard:share`, `dashboard:publish`,
-`knowledge:create`, `knowledge:share`, `bundle:create`, `bundle:share`,
-`bundle:install`.
+`collection:share`, `collection:unlock`, `dashboard:create`, `dashboard:share`,
+`dashboard:publish`, `knowledge:create`, `knowledge:share`, `agent:create`,
+`agent:share`, `bundle:create`, `bundle:share`, `bundle:install`.
 
 Two stand outside the chain, both free seats:
 
@@ -52,11 +52,11 @@ Two stand outside the chain, both free seats:
 
 ## The permission catalog
 
-58 permissions. The console's label is in brackets.
+63 permissions. The console's label is in brackets.
 
 Some families appear in the role editor only when the organization has the
 feature: the workflow family (`automation:*`, `collection:*`, `dashboard:*`,
-`knowledge:*`, `spend:*`) only where workflows are turned on, and `bundle:*`
+`knowledge:*`, `agent:*`, `spend:*`) only where workflows are turned on, and `bundle:*`
 (apps) only when apps are available. A role can still store them.
 
 ### Organization
@@ -75,14 +75,14 @@ feature: the workflow family (`automation:*`, `collection:*`, `dashboard:*`,
 | Permission | Meaning |
 |---|---|
 | `billing:view` (View billing) | See plan, subscription and billable-seat details. |
-| `billing:manage` (Manage billing) | Start checkout and manage the subscription. |
+| `billing:manage` (Manage billing) | Start checkout, manage the subscription and set the monthly usage budget. |
 
 ### Connectors
 
 | Permission | Meaning |
 |---|---|
 | `connector:view` (Browse connectors) | See the connector catalog. |
-| `connector:create` (Create connectors) | Author custom connectors. **High trust** (see below), one of three with `dashboard:publish` and `bundle:share_external`. |
+| `connector:create` (Create connectors) | Author custom connectors. **High trust** (see below), one of five with `dashboard:publish`, `bundle:share_external`, `collection:unlock` and `collection:erase`. |
 | `connector:share` (Share connectors) | Share custom connectors with teams or everyone. |
 | `connector:manage` (Manage connectors) | Edit or delete other members' custom connectors, and set the organization's own OAuth app for a connector. |
 
@@ -119,19 +119,19 @@ connection stays private from every permission holder, Org Owner included.
 
 | Permission | Meaning |
 |---|---|
-| `restriction:view` (View restrictions) | See restriction rules. |
-| `restriction:manage` (Manage restrictions) | Create, edit and delete restriction rules. |
+| `restriction:view` (View restrictions) | See restriction rules, and the rules for agents and workflows in Governance → Rules. |
+| `restriction:manage` (Manage restrictions) | Create, edit and delete restriction rules, and change the rules in Governance → Rules. |
 | `restriction:override` (Override restrictions) | Also needed for a rule aimed at one member. |
 | `audit:view` (View audit log) | See every event in the organization. Without it, everyone still sees their own activity. |
 | `spend:view` (View spend and usage) | See usage meters, limits and payment caps. |
-| `spend:manage` (Manage usage limits and payment caps) | Set, change and remove usage limits and payment caps. |
+| `spend:manage` (Manage usage limits and payment caps) | Set payment approvals, payment caps and a workflow's run-time limit. Not the usage budget, which needs `billing:manage`. |
 
 ### Tool execution and assistant
 
 | Permission | Meaning |
 |---|---|
 | `tool:execute` (Execute tools) | Run connected-account and synthetic tools. Needed for every tool call from an AI client. |
-| `assistant:manage` (Manage assistant) | Configure the Elaichi agent's model keys, models and settings. |
+| `assistant:manage` (Manage assistant) | Configure Ask Elaichi's model keys, models and settings. |
 
 ### API tokens
 
@@ -152,18 +152,23 @@ connection stays private from every permission holder, Org Owner included.
 | `notification:view` (View notification destinations) | See notification destinations. |
 | `notification:manage` (Manage notification destinations) | Send organization events to Slack or email. |
 
-### Workflows, collections, dashboards and knowledge
+### Workflows, collections, dashboards, knowledge and agents
 
 | Permission | Meaning |
 |---|---|
 | `automation:create` | Create workflows, and edit, run, publish a read-only version of, or delete the ones you own or can edit. |
-| `automation:publish` | Publish any version of workflows you own or can edit, including ones that write, delete, or start from a webhook or Slack message. Destructive steps still need an `approve` step before them. |
+| `automation:publish` | Publish any version of workflows you own or can edit, including ones that write, delete, or start from a webhook or Slack message. A destructive step with no `approve` step before it gives a warning, not a refusal. When it runs, the organization's payment policy or rules can still ask or block ([what makes a step wait](../../elaichi-automations/references/authoring.md#what-makes-a-step-wait-for-a-person)). |
 | `automation:share` | Share workflows. |
 | `automation:manage` | Everything above, plus reach workflows beyond the ones you own or can edit. |
 | `collection:create` / `collection:share` / `collection:manage` | Create collections; share them; change the schema or settings of ones you can edit. |
+| `collection:unlock` (Unlock records) | Unlock a record, take off or loosen a table's lock, or move its closed date back, in a collection you own or can edit. Asks for a reason. **High trust.** |
+| `collection:erase` (Erase records for good) | Erase a record with its history and files, in a collection you own or can edit. Works on a locked record and cannot be undone. **High trust.** Org Owner and Org Admin only, unless a custom role includes it. |
 | `dashboard:create` / `dashboard:share` / `dashboard:manage` | Create dashboards; share them; change ones you can edit. |
 | `dashboard:publish` | Publish a dashboard you can edit to a public link. **High trust.** Works only after an admin turns public links on for the organization (off by default, needs `org:manage`). |
 | `knowledge:create` / `knowledge:share` / `knowledge:manage` | Create knowledge bases; share them; change ones you can edit. |
+| `agent:create` (Create agents) | Create agents, and change the ones you own or can edit: what they are made of, their settings, and whether they are on. |
+| `agent:share` (Share agents) | Share agents with members, teams or everyone. |
+| `agent:manage` (Manage agents you have access to) | Change an agent you own or can edit, without creating new ones. |
 
 The `:manage` permissions here, like every other, do not reach a resource you
 hold no grant on. More in
@@ -193,7 +198,7 @@ about two minutes.
 - **Deleting a role** needs everyone holding it (and pending invites for it)
   moved to another role in the same step. A role a SCIM group mapping assigns
   cannot be deleted until the mapping changes.
-- Over MCP and in the Elaichi agent, roles can be created and edited, but
+- Over MCP and in Ask Elaichi, roles can be created and edited, but
   assigning a role to a person (`member.set_roles`) and deleting a role are
   not available: they need a person to confirm it is them in the console.
   Over MCP they are not on the tool list.
