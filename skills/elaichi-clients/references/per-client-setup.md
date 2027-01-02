@@ -1,8 +1,8 @@
 # Setting up each client
 
 The endpoint is the same everywhere — the same URL for every organization,
-every person and every client. Copy it from the **Connect** row in the sidebar
-of [app.elaichi.ai](https://app.elaichi.ai) and paste it exactly as given. Which
+every person and every client. Copy it from **Connect your AI** at the bottom
+of the sidebar in [app.elaichi.ai](https://app.elaichi.ai) and paste it exactly as given. Which
 organization and whose access a call runs under come from the OAuth grant, not
 from the address.
 

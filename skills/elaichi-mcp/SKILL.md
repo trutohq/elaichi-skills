@@ -105,8 +105,8 @@ comes back.
 - Tool names still come from `search_tools`; `elaichi__*` operations work too.
 - The reply's `tool_calls` gives the `shape` of each tool's first result and
   each failure's `error`. Read them instead of spending runs probing.
-- Limits per run: 50 tool calls, 30 seconds. Every call passes the same gates
-  as `execute_tool`.
+- Limits per run: 50 tool calls, 330 seconds (five and a half minutes). Every
+  call passes the same gates as `execute_tool`.
 - Confirm with the user before a program writes, sends or deletes anything.
 
 ## The `connection` argument

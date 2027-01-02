@@ -195,7 +195,7 @@ worked, and say plainly which widgets came back with no access and why. A
 `truncate` column is cut to keep the result small; the person sees the full
 text in the dashboard.
 
-In the Elaichi agent, a chart drawn in chat is a snapshot of that
+In Ask Elaichi, a chart drawn in chat is a snapshot of that
 conversation. For a view that keeps updating and can be shared, build a
 dashboard.
 
@@ -212,7 +212,7 @@ address, with no sign-in.
 - The person has `dashboard:publish` (the Member role holds it) and can edit
   the dashboard.
 - They do it in the console: **Share** → **Public link**. A link cannot be
-  created over MCP or by the Elaichi agent.
+  created over MCP or by Ask Elaichi.
 
 At most 5 active links per dashboard. A link expires after 1 to 365 days
 (90 by default).

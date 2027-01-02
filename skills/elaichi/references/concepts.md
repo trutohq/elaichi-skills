@@ -22,7 +22,7 @@ OAuth grant was approved under. One grant covers exactly one organization;
 reaching a second one takes a second connection from the client.
 
 People arrive four ways: they create the organization, accept an emailed
-invite, join automatically because an admin verified their email domain, or get
+invite, choose to join because an admin verified their email domain, or get
 provisioned by SCIM from the company directory.
 
 ## Connector
@@ -162,7 +162,7 @@ Guest ⊂ Member ⊂ Team Admin ⊂ People Admin ⊂ Org Admin ⊂ Org Owner
 
 Two more sit off the chain: **Billing Admin** (billing and spend only) and
 **Auditor** (read-only visibility). Roles are exclusive — exactly one per
-person — and an admin can define custom roles from the catalog of 58
+person — and an admin can define custom roles from the catalog of 63
 permissions.
 
 Guest, Billing Admin and Auditor lack `tool:execute`, so their MCP clients get
@@ -211,7 +211,7 @@ and SCIM changes, and sign-ins including failed ones.
 Every row carries `actor_kind` — `user`, `system`, `staff`, `scim`,
 `api_token`, `ai_assistant` or `automation` — and the surface it came from.
 A call from an MCP client is recorded with surface `mcp` and names the client;
-`ai_assistant` marks the in-app Elaichi Agent only. A workflow's actions are
+`ai_assistant` marks Ask Elaichi, the in-app chat, only. A workflow's actions are
 recorded with the run and the person it acted for.
 
 People without audit permission see **Your activity** — their own rows —
@@ -235,8 +235,16 @@ notify people, and pause for **approval**. Each execution is a **run**. A
 **session** ties related runs of one workflow together. Build and run them
 with **elaichi-automations**.
 
-**Approval.** An approve step pauses a run until a named approver decides. A
-step that deletes must have an approval in front of it.
+**Approval.** An approve step pauses a run until a named approver decides. It is
+the author's way to ask. The organization's payment policy and its rules
+(Governance → Rules), or an agent's own rules, can also ask or block. When none
+of them applies, a step that sends, changes or deletes something runs without
+asking. Elaichi warns about a step that can delete with no approval before it,
+and still lets you publish.
+
+**Agent.** Made in Elaichi, it does one job again and again through its parts:
+workflows, collections, toolboxes and knowledge. It works as its owner. It is
+not the AI client you connect, and not **Ask Elaichi**, the chat inside the app.
 
 **Collection.** One or more tables of records with typed fields. Workflows
 write rows; people and dashboards read them. Rows keep their history.
@@ -248,6 +256,9 @@ dashboard can publish a read-only copy to a link anyone can open.
 **Knowledge base.** Short documents searched in plain language by people,
 agents and workflow steps. Search is word-based, not semantic.
 
-**Spend controls** live under Governance: they meter usage and set limits.
+**Spend controls** live where they are used. Payment approvals and spend caps are
+in Settings → Payment approvals, the monthly usage budget is in Settings →
+Billing, one workflow's run-time limit is on its Details tab, and one agent's
+budget is in the agent's Settings.
 
 Collections, dashboards and knowledge bases are covered by **elaichi-data**.

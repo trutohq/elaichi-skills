@@ -67,11 +67,11 @@ signed-in person doing a sensitive change may also be asked to confirm it is
 them ("Confirm it's you"), and the API answers `428 step_up_required` until
 they do. Either way, the right response is to send the person to the app.
 
-Over MCP and in the Elaichi Agent there is no way to confirm it is you, so
+Over MCP and in Ask Elaichi there is no way to confirm it is you, so
 these operations are refused there and must be done in the app: sending,
 resending or revoking an invite, changing a member's roles, removing a member,
 deleting a role or a team, and revoking an API token. Listing or renaming API
-tokens works in the Elaichi Agent but is not offered over MCP at all.
+tokens works in Ask Elaichi but is not offered over MCP at all.
 
 MCP clients use neither: they sign in with OAuth and the person approves
 scopes on Elaichi's own consent screen.

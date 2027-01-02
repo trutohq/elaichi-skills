@@ -2,8 +2,8 @@
 
 A skill is markdown the owner of a toolbox or template writes to tell agents
 what it is for and how to use its tools well. Any agent that reaches the
-toolbox can read it: an MCP client (Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot and others), the
-Elaichi agent in the console or in Slack, and the next person who edits it.
+toolbox can read it: an MCP client (Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot and others), Ask
+Elaichi in the console or in Slack, and the next person who edits it.
 
 It is guidance, not a permission. It cannot grant access, and every limit
 (restrictions, frozen params, scopes) is still enforced when a tool runs.

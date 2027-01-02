@@ -120,7 +120,7 @@ Not a connected tool, but the same question. In order:
    That is not a scope gap; more scope will not show them.
 2. **Step-up operations** (`invite.create`, `invite.delete`,
    `member.set_roles`, `member.delete`, `role.delete`, `team.delete`) are
-   not on the MCP tool list at any scope, and the Elaichi agent refuses them
+   not on the MCP tool list at any scope, and Ask Elaichi refuses them
    too. The server `instructions` list them under "Only in the Elaichi app".
    Called by name, one answers with the screen and the steps. Send the person
    there.
