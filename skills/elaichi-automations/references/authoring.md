@@ -239,17 +239,36 @@ Each save works out the draft's **tier** from its steps: the worst step wins.
 |---|---|---|
 | `read` | Reads only | `automation:create` or `automation:manage`, with edit access |
 | `write` | Any write tool or `notify` | Also `automation:publish` (every Member holds it) or `automation:manage` |
-| `destructive` | Any destructive tool | The same as `write`. A destructive step with no approval before it gives a warning, not an error |
+| `destructive` | Any destructive tool | The same as `write`. A destructive step with no approval before it gives a warning, not an error. [What makes a step wait](#what-makes-a-step-wait-for-a-person) |
 | `null` | Elaichi cannot tell yet | Cannot publish. Finish the steps. |
 
 A webhook or Slack trigger also needs `automation:publish` or
 `automation:manage` to publish, whatever the tier, because it lets the outside
 world start a run.
 
+## What makes a step wait for a person
+
+The definition alone does not say whether a step asks. Any of these can stop
+it:
+
+| What | When it asks or blocks |
+|---|---|
+| An `approve` step | Where the author put one |
+| The organization's payment policy (**Settings → Payment approvals**) | On a step that declares `money`. Until a policy is saved, every payment needs one approval. |
+| The organization's rules (**Governance → Rules**) | On any action a rule names. A rule can cover every workflow or only agents, and it can ask, block or set a limit. |
+| An agent's own rules and its **Without asking** setting | On the agent's workflows only. A new agent asks before each action in a connected app. Slack messages and emails sent through Elaichi go out unless a rule holds them. |
+
+When none of these applies, a step that sends, changes or deletes something
+runs without asking. No operation reads the organization's rules, so do not
+promise that a step will run unasked: say that the payment policy and the rules
+can still stop it.
+
 An `approve` step covers the steps after it only when it always stops the run
 without a yes: no `run_if`, and `error_handling: fail`, `on_reject: stop` and
-`on_expire: fail` (or those three left out). One inside a branch or a loop
-covers only the steps in that branch or loop.
+`on_expire: fail` (or those three left out). One inside a branch or a parallel
+arm covers only the later steps there. An `approve` step cannot sit inside a
+`foreach`, and the draft cannot be published with one there: put it before the
+loop and approve the whole batch once.
 
 ## Issues
 
@@ -257,10 +276,12 @@ Every save, validate and publish answers with `issues`: `{ severity, step,
 field, message }`. Errors block publishing, never saving.
 
 `destructive_step` is a warning on a step that can delete data with no approval
-before it. It never blocks. It also shows on a tool whose server does not say
-what it does, because Elaichi treats that tool as able to delete; the message
-says which. Keep the step if every run is safe unattended, or put an `approve`
-step that covers it (above) before it.
+before it. It never blocks publishing. It also shows on a tool whose server does
+not say what it does, because Elaichi treats that tool as able to delete; the
+message says which. The step then runs with no approval unless the payment
+policy, one of the organization's rules or the agent's own rules asks for one.
+Keep the step if every run is safe unattended, or put an `approve` step that
+covers it ([above](#what-makes-a-step-wait-for-a-person)) before it.
 
 Best-practice warnings carry a `bp_` code and a `fix`. They never block. The
 ones you will meet most:

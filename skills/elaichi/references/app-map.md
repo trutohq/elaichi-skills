@@ -27,24 +27,40 @@ Workflows switch is on. New organizations start with it on.
 
 Guide: [Getting around](/guides/basics/getting-around)
 
-The sidebar is grouped when the workflow platform is on: **Agent** and
-**Approvals** at the top, then **Connect** (Connections, Connectors,
-Toolboxes, Knowledge), then **Automate** (Workflows, Dashboards,
-Collections), then Governance and Settings. Without it, the sidebar is one flat
-list: Connections, Connectors, Toolboxes, Governance, Settings.
+The sidebar has **Home**, **Ask Elaichi**, **Approvals** and **Agents** at the
+top. Below them are three sections that fold: **Connect** (Connections,
+Connectors, Toolboxes, Knowledge), **Automate** (Workflows, Dashboards,
+Collections) and **Governance** (Restrictions, Rules, Audit log, Access
+requests). **Connect your AI** and **Settings** are at the bottom. Without the
+workflow platform there is no Home, Approvals, Agents, Knowledge, Automate or
+Rules.
 
-## Agent
+## Ask Elaichi
 
 | Task | Where | Guide |
 |---|---|---|
-| Chat with the Elaichi Agent | **Agent** (`/assistant`), or **⌘⇧A** | [Using the assistant](/guides/assistant/using-the-assistant) |
+| Chat with Ask Elaichi | **Ask Elaichi** (`/ask`), or **⌘⇧A** for a panel beside the page | [Use Ask Elaichi](/guides/assistant/using-the-assistant) |
 | Add AI provider keys and choose models | Settings → **AI models** | [Get an AI provider key](/guides/settings/ai-provider-keys) |
 | Let people tag `@Elaichi` in Slack | Settings → **Slack** | — |
 
-The Agent is part of Black. On Personal and Gold, the Agent row and these two
+Ask Elaichi is part of Black. On Personal and Gold, its row and these two
 Settings tabs are hidden for everyone, whatever their role. The way to drive
 Elaichi with AI there is the person's own client over the MCP endpoint — see
 the **elaichi-clients** skill.
+
+## Agents
+
+*Workflow platform*. An agent does one job again and again. It is a different
+screen from the Ask Elaichi chat.
+
+| Task | Where | Guide |
+|---|---|---|
+| See what needs you, over every agent | **Home** (`/home`) | [Create and run an agent](/guides/agents/create-an-agent) |
+| See your agents, or make one | **Agents** (`/agents`) → **New agent** | [Create and run an agent](/guides/agents/create-an-agent) |
+| Add a ready-made agent | Agents → the library (`/agents/library`) | [Create and run an agent](/guides/agents/create-an-agent) |
+| Open one agent, pause it or turn it on | `/agents/<id>` | [Create and run an agent](/guides/agents/create-an-agent) |
+| Choose what it may do without asking | The agent → Settings → **Without asking** | [Create and run an agent](/guides/agents/create-an-agent) |
+| Set its monthly budget | The agent → Settings → **Budget** | [Create and run an agent](/guides/agents/create-an-agent) |
 
 ## Connections
 
@@ -118,6 +134,7 @@ allow.
 | Task | Where | Guide |
 |---|---|---|
 | Allow or block connectors and tools | Governance → **Restrictions** (`/governance/restrictions`) | [Set restrictions](/guides/governance/set-restrictions) |
+| Make agents and workflows ask first, stop, or keep to a limit | Governance → **Rules** (`/governance/rules`). *Workflow platform*; needs `restriction:view`, and `restriction:manage` to change them | — |
 | See who did what | Governance → **Audit log** (`/governance/audit-logs`) — shown as **Your activity** to people without audit permission | [Read the audit log](/guides/governance/read-the-audit-log) |
 | Ask for access to something you were refused | The refusal itself, or Governance → **Access requests** | [Access requests](/guides/governance/access-requests) |
 | Approve or deny someone's access request | Governance → **Access requests** (`/governance/access-requests`), with a badge on the sidebar row | [Access requests](/guides/governance/access-requests) |
@@ -145,11 +162,11 @@ sections are `/settings?tab=<value>`.
 | Organization | `organization` | Name, logo, slug, data region, organization id; the org's two-factor requirement and Elaichi support access; the Workflows switch where offered; deleting the organization | [Organization profile](/guides/settings/organization-profile) |
 | People | — | Its own pages, above | [Invite and manage people](/guides/members/invite-and-manage-people) |
 | Billing | `plan` | The three plans, the trial countdown, Personal's limits as they fill, subscription and payment, upgrade from Gold to Black, and the monthly usage budget on paid Black | [Manage billing](/guides/settings/billing) |
-| Payment approvals | `payments` | Which workflow payments wait for a person, who approves them, which tools count as payments, and spend caps. *Workflow platform*; needs `spend:view` | [Spend and payment approvals](/guides/settings/spend-and-payment-approvals) |
+| Payment approvals | `payments` | Which workflow payments wait for a person, who approves them, which tools count as payments, and spend caps. For other actions, use Governance → Rules. *Workflow platform*; needs `spend:view` | [Spend and payment approvals](/guides/settings/spend-and-payment-approvals) |
 | SSO and SCIM | `sso` | SAML or OIDC, enforcing it, SCIM users and groups, group-to-role mapping | [Set up single sign-on](/guides/settings/single-sign-on), [SCIM provisioning](/guides/sso/scim-provisioning) |
 | Domains | `domains` | Prove you own an email domain so colleagues can choose to join without an invite | [Verify a domain](/guides/settings/verify-a-domain) |
 | API tokens | `tokens` | Tokens for scripts and integrations | [Create API tokens](/guides/settings/api-tokens) |
-| AI models | `assistant` | AI provider keys and models for the Elaichi Agent and workflow agent steps. Black only | [Get an AI provider key](/guides/settings/ai-provider-keys) |
+| AI models | `assistant` | AI provider keys and models for Ask Elaichi and workflow agent steps. Black only | [Get an AI provider key](/guides/settings/ai-provider-keys) |
 | Slack | `slack` | Connect a Slack workspace so people can tag `@Elaichi`. Black only | — |
 | Notifications | `notifications` | Post events to Slack or email | [Send event notifications](/guides/settings/notifications) |
 | Logging | `logging` | Forward audit events to Datadog (Splunk and Microsoft Sentinel are listed as coming soon). A Black feature, so it shows a lock on Personal and Gold | [Forward audit events](/guides/settings/logging) |

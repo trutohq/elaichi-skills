@@ -34,7 +34,7 @@ Every row carries `actor_kind`:
 | `actor_kind` | Meaning |
 |---|---|
 | `user` | A member, including calls their MCP client made on their behalf |
-| `ai_assistant` | The Elaichi agent, during a conversation |
+| `ai_assistant` | Ask Elaichi, during a conversation |
 | `automation` | A workflow run, acting for the person it runs as |
 | `staff` | Elaichi support, either acting directly or signed in as a member |
 | `system` | No acting person, for example SCIM provisioning |
@@ -42,7 +42,7 @@ Every row carries `actor_kind`:
 The field also allows `scim` and `api_token`, but today those calls are recorded as `system` and `user`.
 
 Rows written through Elaichi's operations also carry `metadata.surface`: `app`
-(the Elaichi agent, with a person in the chat), `mcp` (an MCP client on a
+(Ask Elaichi, with a person in the chat), `mcp` (an MCP client on a
 standing grant), `console` (a person in the console) or `api` (an organization
 API token).
 
@@ -99,8 +99,20 @@ approver.
 | Caller | The approval |
 |---|---|
 | **An MCP client** (Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot and others) | The scopes the person granted on Elaichi's consent screen are the standing approval. Elaichi adds no per-call prompt over MCP. Any per-call confirmation is the client's own. |
-| **The Elaichi agent** | Writes stop at an approval card (Deny, Always allow, Allow once). Deletes ask every time. In Slack, the card goes to the requester's direct message with only Approve and Deny. |
-| **A workflow** | It runs exactly as built, so a step waits for a person only where its author put an `approve` step before it. A destructive step without one gives a warning and can still be published. Approvers decide in the **Approvals** inbox or in Slack, and the email links to the inbox. An approval in front of a destructive step or a payment is given in Elaichi only. See [elaichi-automations](../../elaichi-automations/SKILL.md). |
+| **Ask Elaichi** | Writes stop at an approval card (Deny, Always allow, Allow once). Deletes ask every time. In Slack, the card goes to the requester's direct message with only Approve and Deny. |
+| **A workflow** | An `approve` step is the author's way to ask. The organization's payment policy and its rules, or an agent's own rules, can also ask or block (below). When none of them applies, a step that sends, changes or deletes something runs without asking. A destructive step with no approval before it gives a warning and can still be published. Approvers decide in the **Approvals** inbox or in Slack, and the email links to the inbox. An approval in front of a destructive step or a payment is given in Elaichi only. See [elaichi-automations](../../elaichi-automations/SKILL.md). |
+
+What an admin can use to make workflows ask, whoever builds them:
+
+- **Payment approvals** (**Settings → Payment approvals**): until a policy is
+  saved, every payment a workflow makes needs one approval.
+- **Rules** (**Governance → Rules**): a rule covers every workflow, or only
+  agents, and makes the actions it names ask, stop, or keep to a limit. To make
+  all workflows ask before deletes, add a rule here. Reading needs
+  `restriction:view`, changing needs `restriction:manage`. Rules do not reach
+  calls an AI client makes itself.
+- **An agent's own settings**: its rules, and **Without asking**, which starts
+  at asking before each action in a connected app.
 
 What an admin can use today to hold AI clients back:
 
@@ -125,6 +137,10 @@ where the organization has workflows turned on:
 | **Spend caps**: the most workflows can pay per period and per payment | **Settings → Payment approvals** | `spend:manage` |
 | **One workflow's run time** a month, in minutes | The workflow → **Details** tab → Usage → **Set a limit** | `spend:manage` |
 | **Usage budget** for the month, with emails at 50%, 80% and 100%; paid Black only | **Settings → Billing** | `billing:manage` |
+| **One agent's budget** a month: run minutes, estimated AI cost, or both | The agent → **Settings** → **Budget** | Whoever can manage the agent |
+
+On the Black trial there is no usage budget. Runs wait once the 1,000 included
+minutes of the month are used.
 
 Org Owner and Billing Admin hold both permissions. An Org Admin holds
 `spend:manage` only, so they cannot set the budget. Seeing payment approvals and

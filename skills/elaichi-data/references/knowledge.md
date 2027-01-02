@@ -24,7 +24,7 @@ This is the rule that matters most.
 | Written by | Saved as |
 |---|---|
 | A person in the console | Reviewed (trusted) |
-| An AI client over MCP, or the Elaichi agent | **Unreviewed**, labeled as added through chat |
+| An AI client over MCP, or Ask Elaichi | **Unreviewed**, labeled as added through chat |
 | A workflow's `knowledge.write` step | **Unreviewed** "learned" document, always, whoever owns or started the run |
 
 - **Editing a reviewed document from chat makes it unreviewed again.** The
@@ -113,7 +113,7 @@ For someone who can manage a base:
 - **MCP clients** see `elaichi__knowledge__search` in `tools/list`. It is not
   found through `search_tools`, which only searches connected tools. Over MCP
   the search includes unreviewed documents and marks them `trusted: false`.
-- **The Elaichi agent** is told to answer from the organization's knowledge
+- **Ask Elaichi** is told to answer from the organization's knowledge
   bases with the same search.
 - **Workflows** declare the bases they use in `knowledge_bases`. A
   `knowledge.search` step leaves unreviewed documents out unless it asks for

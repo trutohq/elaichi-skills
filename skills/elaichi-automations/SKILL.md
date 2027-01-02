@@ -86,15 +86,16 @@ Operation `a.b` is MCP tool `elaichi__a__b`.
    refused: read again and redo the change. Never resend the stale value.
 6. **Dry run.** `automation.dry_run` runs the draft against real data. Reads
    run for real. Writes and messages are only recorded as "would call", and
-   an approval step counts as approved without asking anyone, so the steps
-   after it still preview. Use it to learn the real shape of each tool's
-   result.
+   an approval step counts as approved, so the steps after it still preview.
+   Use it to learn the real shape of each tool's result.
 7. **Publish.** `automation.publish` with `id` and `draft_revision`. The AI
    client asks the person to confirm every time. Publishing is refused while
    the draft has errors or has no tier yet. A destructive step with no approval
-   in front of it gives a `destructive_step` warning and still publishes, so
-   tell the person which steps run without asking. Read `can_publish` and
-   `publish_requires` on `automation.get` first.
+   in front of it gives a `destructive_step` warning and still publishes. Tell
+   the person which steps have no approval before them, and that only the
+   organization's payment policy or rules, or an agent's own rules, can then
+   make them wait. Read `can_publish` and `publish_requires` on
+   `automation.get` first.
 8. **Turn it on.** **Publishing does not turn anything on.** Tell the person,
    then call `automation.enable`. From then on the triggers fire the published
    version, unattended.
@@ -131,9 +132,12 @@ A full example, call by call: [Worked example](./references/worked-example.md).
 - **People are written literally.** Approvers are fixed users and teams. Slack
   channels and outside email addresses are written in the definition. Only
   organization members may be computed by an expression.
-- **A workflow runs exactly as built.** A step that sends, changes or deletes
-  something does not ask anyone first. Put an `approve` step before it unless
+- **An `approve` step is the author's way to ask.** The organization's payment
+  policy and its rules (**Governance → Rules**), or an agent's own rules, can
+  also ask or block. When none of them applies, a step that sends, changes or
+  deletes something runs without asking. Put an `approve` step before it unless
   the person wants it to run unattended.
+  [What makes a step wait](./references/authoring.md#what-makes-a-step-wait-for-a-person).
 - **Name and describe every step.** People read the graph, not the JSON.
 
 Fields, limits and every step's shape: [Writing a definition](./references/authoring.md).

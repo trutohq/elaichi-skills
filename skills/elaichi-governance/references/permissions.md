@@ -119,8 +119,8 @@ connection stays private from every permission holder, Org Owner included.
 
 | Permission | Meaning |
 |---|---|
-| `restriction:view` (View restrictions) | See restriction rules. |
-| `restriction:manage` (Manage restrictions) | Create, edit and delete restriction rules. |
+| `restriction:view` (View restrictions) | See restriction rules, and the rules for agents and workflows in Governance → Rules. |
+| `restriction:manage` (Manage restrictions) | Create, edit and delete restriction rules, and change the rules in Governance → Rules. |
 | `restriction:override` (Override restrictions) | Also needed for a rule aimed at one member. |
 | `audit:view` (View audit log) | See every event in the organization. Without it, everyone still sees their own activity. |
 | `spend:view` (View spend and usage) | See usage meters, limits and payment caps. |
@@ -131,7 +131,7 @@ connection stays private from every permission holder, Org Owner included.
 | Permission | Meaning |
 |---|---|
 | `tool:execute` (Execute tools) | Run connected-account and synthetic tools. Needed for every tool call from an AI client. |
-| `assistant:manage` (Manage assistant) | Configure the Elaichi agent's model keys, models and settings. |
+| `assistant:manage` (Manage assistant) | Configure Ask Elaichi's model keys, models and settings. |
 
 ### API tokens
 
@@ -157,7 +157,7 @@ connection stays private from every permission holder, Org Owner included.
 | Permission | Meaning |
 |---|---|
 | `automation:create` | Create workflows, and edit, run, publish a read-only version of, or delete the ones you own or can edit. |
-| `automation:publish` | Publish any version of workflows you own or can edit, including ones that write, delete, or start from a webhook or Slack message. A destructive step with no `approve` step before it gives a warning, not a refusal. |
+| `automation:publish` | Publish any version of workflows you own or can edit, including ones that write, delete, or start from a webhook or Slack message. A destructive step with no `approve` step before it gives a warning, not a refusal. When it runs, the organization's payment policy or rules can still ask or block. |
 | `automation:share` | Share workflows. |
 | `automation:manage` | Everything above, plus reach workflows beyond the ones you own or can edit. |
 | `collection:create` / `collection:share` / `collection:manage` | Create collections; share them; change the schema or settings of ones you can edit. |
@@ -193,7 +193,7 @@ about two minutes.
 - **Deleting a role** needs everyone holding it (and pending invites for it)
   moved to another role in the same step. A role a SCIM group mapping assigns
   cannot be deleted until the mapping changes.
-- Over MCP and in the Elaichi agent, roles can be created and edited, but
+- Over MCP and in Ask Elaichi, roles can be created and edited, but
   assigning a role to a person (`member.set_roles`) and deleting a role are
   not available: they need a person to confirm it is them in the console.
   Over MCP they are not on the tool list.

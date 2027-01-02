@@ -73,11 +73,12 @@ show none of it.
 | **Workflow** | Steps that run on their own when a trigger fires: a schedule, a set time, a webhook, a Slack message, a collection row, another workflow finishing, or a click. |
 | **Run** | One execution of a workflow, with every step's result kept. |
 | **Session** | A thread that ties several runs of one workflow together, so later runs can read what earlier ones did. |
-| **Approval** | A step that pauses a run until an approver says yes. It waits in their **Approvals** inbox. |
+| **Approval** | A step that pauses a run until an approver says yes. It waits in their **Approvals** inbox. The organization's payment policy and rules can ask for one too. |
 | **Collection** | Shared tables of records that workflows write and people read. |
 | **Dashboard** | Charts and tables over collections and tools. If an admin allows it, a copy can be shared outside the company as a **public link**. |
 | **Knowledge base** | Short documents that agents and workflows search in plain language. |
-| **Elaichi Agent** | The chat inside the app (**Agent** in the sidebar), and `@Elaichi` in Slack. A Black feature. |
+| **Agent** | Made in Elaichi to do one job again and again, through the workflows, collections, toolboxes and knowledge it is given. |
+| **Ask Elaichi** | The chat inside the app, and `@Elaichi` in Slack. A Black feature. |
 
 Workflow versus synthetic tool: a workflow runs **by itself** on a
 trigger; a synthetic tool runs **when an agent calls it**.
@@ -101,14 +102,16 @@ Full walkthrough: [Getting started](https://elaichi.ai/docs/getting-started).
 
 | Sidebar area | What is there |
 |---|---|
-| **Agent** | The in-app chat. Black only. |
+| **Home** | What needs you, over all your agents. Workflow platform only. |
+| **Ask Elaichi** | The in-app chat. Black only. |
 | **Approvals** | Runs waiting on *you* to approve a step. Workflow platform only. |
+| **Agents** | Your agents, and the library of ready-made ones. Workflow platform only. |
 | **Connections** | The accounts you have authorized, their health, sharing, transfer |
 | **Connectors** | The product catalog, plus custom connectors you build, fork, or add from a remote MCP server |
 | **Toolboxes** | Your toolboxes, plus **Templates** and **Synthetic tools** |
 | **Knowledge** | Knowledge bases. Workflow platform only. |
 | **Workflows**, **Dashboards**, **Collections** | The workflow platform, where it is on |
-| **Governance** | Restrictions, the audit log, access requests |
+| **Governance** | Restrictions, rules for agents and workflows (workflow platform only), the audit log, access requests |
 | **Settings** | Organization, People, Billing (with the usage budget), payment approvals where workflows are on, SSO and SCIM, domains, API tokens, notifications, logging, and your own security, connected apps and files |
 
 Full screen-by-screen list, with paths and guides: [App map](./references/app-map.md).
@@ -148,8 +151,8 @@ countries see a regional price.
 MCP. Only the organization's creator can use it (see below). It allows 1 member, 10 connections across at most 3 connectors, 10
 synthetic tools, and 1,000 connected-tool calls a calendar month (UTC; the
 count resets on the 1st). Nothing is shared and there is no governance, and no
-custom connectors, workflows, collections, dashboards, knowledge bases or
-Elaichi Agent. Removing an old share or restriction always works.
+custom connectors, workflows, collections, dashboards, knowledge bases,
+agents or Ask Elaichi. Removing an old share or restriction always works.
 
 **Gold** is $15 per user per month, or $10 per user per month billed annually.
 It adds sharing, governance (custom roles, restrictions, SAML and OIDC single
@@ -159,9 +162,9 @@ removes Personal's limits.
 **Black** is on sale and self-serve: $24 per seat per month, or $18 per seat
 per month billed annually, in US dollars with regional discounts. It adds:
 
-- the workflow platform: workflows, approvals, webhooks,
+- the workflow platform: workflows, agents, approvals, webhooks,
   collections, dashboards, knowledge bases and spend controls
-- the Elaichi Agent, in the app and in Slack
+- Ask Elaichi, in the app and in Slack
 - customer-managed encryption keys (BYOK) in AWS KMS
 - forwarding the audit log to your own tooling (Settings → Logging)
 

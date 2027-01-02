@@ -6,7 +6,7 @@ How people get into an organization, how they sign in, and how they leave.
 
 These actions ask the person to confirm it is them (a passkey, an authenticator
 app, or an emailed code). **No AI surface can do them.** MCP clients see some of
-them listed, but every call is refused, and so is the Elaichi agent:
+them listed, but every call is refused, and Ask Elaichi refuses them too:
 
 | Action | Where a person does it |
 |---|---|

@@ -131,14 +131,15 @@ Then choose how to hand it out:
 The workflow platform comes with Black, trial included, and a new
 organization has it switched on. If it was switched off, someone who can manage
 the organization turns it on in **Settings → Organization → Workflows**.
-Workflows, Approvals, Dashboards, Collections and Knowledge then appear in
-the sidebar. On Personal or Gold they do not, and the way in is Settings →
-Billing.
+Home, Agents, Workflows, Approvals, Dashboards, Collections and Knowledge then
+appear in the sidebar. On Personal or Gold they do not, and the way in is
+Settings → Billing.
 
 Start small: one workflow that reads, on a schedule, writing to one
 collection. Add writes once the reads look right, and put an approval in front
-of anything that sends, changes or deletes something: Elaichi does not add one
-for you. The **elaichi-automations** and **elaichi-data**
+of anything that sends, changes or deletes something. Elaichi does not add one
+for you. Without one, only the organization's payment policy or rules can make
+the step wait. The **elaichi-automations** and **elaichi-data**
 skills carry the detail.
 
 ## What to check when it does not work

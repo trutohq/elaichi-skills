@@ -71,7 +71,7 @@ connects Elaichi again from the AI client and allows it on the consent screen.
 
 ## Scopes are the approval
 
-Inside the Elaichi app, the agent can pause a write for the person to approve.
+Inside the Elaichi app, Ask Elaichi can pause a write for the person to approve.
 Over MCP there is nothing to ask through — the call was composed by *your*
 model, in a conversation Elaichi cannot see, and that model could simply claim
 its own approval.

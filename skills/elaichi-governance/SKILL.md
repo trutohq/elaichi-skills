@@ -75,7 +75,7 @@ entry shows `restricted: true` with `restricted_by` (`role` or `user`). A
 refused call says it is restricted "for your role" or "for your account" and
 carries `request_access`, the exact arguments for an access request.
 
-**No AI surface can change a restriction.** MCP clients and the Elaichi agent can
+**No AI surface can change a restriction.** MCP clients and Ask Elaichi can
 only read them, with `restriction:view`.
 
 Truth table, enforcement points, self-dealing refusals and policy design:
@@ -89,8 +89,8 @@ arguments exactly as given, then tell the person an admin has to approve it.
 
 **Deciding happens only in the console**, under **Governance → Access
 requests**, by someone with `member:manage` who confirms it is them. No MCP
-client and no Elaichi agent can approve or deny a request, and nobody decides
-their own.
+client can approve or deny a request, Ask Elaichi cannot either, and nobody
+decides their own.
 
 Approving a restriction request for a connector, or a tool that names its
 connector, creates an **access grant** for that one person. It lifts exactly
@@ -112,15 +112,22 @@ When asked to do one, say what needs doing and point to the screen (most are in
 
 - **MCP clients**: the scopes granted on the consent screen are the standing
   approval. Elaichi adds no per-call prompt over MCP.
-- **The Elaichi agent**: writes stop at an approval card, and deletes ask every
+- **Ask Elaichi**: writes stop at an approval card, and deletes ask every
   time.
-- **Workflows**: a workflow runs exactly as built. A step asks a person only
-  where its author put an `approve` step before it. A destructive step without
-  one gives a warning and can still be published.
+- **Workflows**: an `approve` step is the author's way to ask. The
+  organization's payment policy (**Settings → Payment approvals**) and its rules
+  (**Governance → Rules**), or an agent's own rules, can also ask or block. When
+  none of them applies, a step that sends, changes or deletes something runs
+  without asking. A destructive step with no approval before it gives a warning
+  and can still be published.
+- **To make every workflow ask before a kind of action**, such as deletes, an
+  admin adds a rule in **Governance → Rules** that covers workflows. Payments
+  ask by default.
 
 There is no admin-written rule today that pauses a whole class of AI client
-writes for an approver. To hold clients back, use restrictions and consent
-scopes. Details: [Oversight](./references/oversight.md#approvals).
+writes for an approver: Governance → Rules covers agents and workflows, not
+calls an MCP client makes itself. To hold clients back, use restrictions and
+consent scopes. Details: [Oversight](./references/oversight.md#approvals).
 
 ## The audit log
 
@@ -130,8 +137,8 @@ scopes. Details: [Oversight](./references/oversight.md#approvals).
   it shows the whole organization. Without it, a person sees their own events
   plus events on connections they own or can edit.
 - **Every row carries `actor_kind`.** A call from an MCP client is recorded as
-  the **person** (`user`) with surface `mcp` and the client named. The Elaichi
-  agent is `ai_assistant`, a workflow is `automation`, Elaichi support is
+  the **person** (`user`) with surface `mcp` and the client named. Ask
+  Elaichi is `ai_assistant`, a workflow is `automation`, Elaichi support is
   `staff`.
 - Tool call rows record what was called, on which account, how it was approved
   and what it touched, but not argument values.

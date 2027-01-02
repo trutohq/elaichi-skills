@@ -211,7 +211,7 @@ and SCIM changes, and sign-ins including failed ones.
 Every row carries `actor_kind` — `user`, `system`, `staff`, `scim`,
 `api_token`, `ai_assistant` or `automation` — and the surface it came from.
 A call from an MCP client is recorded with surface `mcp` and names the client;
-`ai_assistant` marks the in-app Elaichi Agent only. A workflow's actions are
+`ai_assistant` marks Ask Elaichi, the in-app chat, only. A workflow's actions are
 recorded with the run and the person it acted for.
 
 People without audit permission see **Your activity** — their own rows —
@@ -235,10 +235,16 @@ notify people, and pause for **approval**. Each execution is a **run**. A
 **session** ties related runs of one workflow together. Build and run them
 with **elaichi-automations**.
 
-**Approval.** An approve step pauses a run until a named approver decides. A
-workflow runs exactly as built, so a step that deletes runs without asking
-unless an approve step sits in front of it. Elaichi warns about such a step and
-still lets you publish.
+**Approval.** An approve step pauses a run until a named approver decides. It is
+the author's way to ask. The organization's payment policy and its rules
+(Governance → Rules), or an agent's own rules, can also ask or block. When none
+of them applies, a step that sends, changes or deletes something runs without
+asking. Elaichi warns about a step that can delete with no approval before it,
+and still lets you publish.
+
+**Agent.** Made in Elaichi, it does one job again and again through its parts:
+workflows, collections, toolboxes and knowledge. It works as its owner. It is
+not the AI client you connect, and not **Ask Elaichi**, the chat inside the app.
 
 **Collection.** One or more tables of records with typed fields. Workflows
 write rows; people and dashboards read them. Rows keep their history.
@@ -250,8 +256,9 @@ dashboard can publish a read-only copy to a link anyone can open.
 **Knowledge base.** Short documents searched in plain language by people,
 agents and workflow steps. Search is word-based, not semantic.
 
-**Spend controls** live in three places. Payment approvals and spend caps are in
-Settings → Payment approvals, the monthly usage budget is in Settings → Billing,
-and one workflow's run-time limit is on its Details tab.
+**Spend controls** live where they are used. Payment approvals and spend caps are
+in Settings → Payment approvals, the monthly usage budget is in Settings →
+Billing, one workflow's run-time limit is on its Details tab, and one agent's
+budget is in the agent's Settings.
 
 Collections, dashboards and knowledge bases are covered by **elaichi-data**.

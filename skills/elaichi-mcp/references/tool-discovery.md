@@ -157,7 +157,7 @@ toolbox's name or the words its owner used to describe it also match.
 The same input as `execute_tool`, for a tool that only reads. It is marked
 read-only (`readOnlyHint: true`), so Claude, ChatGPT and other clients usually
 run it without an approval prompt. It is listed exactly when `execute_tool` is,
-and only over MCP: the in-app Elaichi Agent has no `read_tool` and no `runner`.
+and only over MCP: Ask Elaichi, the in-app chat, has no `read_tool` and no `runner`.
 
 Use it when the row's `runner` is `"read_tool"`. The server enforces the limit,
 whatever the client does. It refuses:
