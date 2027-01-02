@@ -134,7 +134,7 @@ allow.
 | Task | Where | Guide |
 |---|---|---|
 | Allow or block connectors and tools | Governance → **Restrictions** (`/governance/restrictions`) | [Set restrictions](/guides/governance/set-restrictions) |
-| Make agents and workflows ask first, stop, or keep to a limit | Governance → **Rules** (`/governance/rules`). *Workflow platform*; needs `restriction:view`, and `restriction:manage` to change them | — |
+| Make agents and workflows ask first, stop, or keep to a limit | Governance → **Rules** (`/governance/rules`). *Workflow platform*; needs `restriction:view`, and `restriction:manage` to change them. Payments have their own page, Settings → Payment approvals | — |
 | See who did what | Governance → **Audit log** (`/governance/audit-logs`) — shown as **Your activity** to people without audit permission | [Read the audit log](/guides/governance/read-the-audit-log) |
 | Ask for access to something you were refused | The refusal itself, or Governance → **Access requests** | [Access requests](/guides/governance/access-requests) |
 | Approve or deny someone's access request | Governance → **Access requests** (`/governance/access-requests`), with a badge on the sidebar row | [Access requests](/guides/governance/access-requests) |

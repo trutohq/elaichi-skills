@@ -256,7 +256,7 @@ it:
 | An `approve` step | Where the author put one |
 | The organization's payment policy (**Settings → Payment approvals**) | On a step that declares `money`. Until a policy is saved, every payment needs one approval. |
 | The organization's rules (**Governance → Rules**) | On any action a rule names. A rule can cover every workflow or only agents, and it can ask, block or set a limit. |
-| An agent's own rules and its **Without asking** setting | On the agent's workflows only. A new agent asks before each action in a connected app. Slack messages and emails sent through Elaichi go out unless a rule holds them. |
+| An agent's own rules and its **Without asking** setting | On the agent's workflows only. A new agent asks before each action in a connected app. Slack messages and emails sent through Elaichi go out unless a rule holds them. The payment policy and the organization's rules apply to these workflows too. |
 
 When none of these applies, a step that sends, changes or deletes something
 runs without asking. No operation reads the organization's rules, so do not
