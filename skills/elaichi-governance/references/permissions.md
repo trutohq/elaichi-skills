@@ -157,7 +157,7 @@ connection stays private from every permission holder, Org Owner included.
 | Permission | Meaning |
 |---|---|
 | `automation:create` | Create workflows, and edit, run, publish a read-only version of, or delete the ones you own or can edit. |
-| `automation:publish` | Publish any version of workflows you own or can edit, including ones that write, delete, or start from a webhook or Slack message. A destructive step with no `approve` step before it gives a warning, not a refusal. When it runs, the organization's payment policy or rules can still ask or block. |
+| `automation:publish` | Publish any version of workflows you own or can edit, including ones that write, delete, or start from a webhook or Slack message. A destructive step with no `approve` step before it gives a warning, not a refusal. When it runs, the organization's payment policy or rules can still ask or block ([what makes a step wait](../../elaichi-automations/references/authoring.md#what-makes-a-step-wait-for-a-person)). |
 | `automation:share` | Share workflows. |
 | `automation:manage` | Everything above, plus reach workflows beyond the ones you own or can edit. |
 | `collection:create` / `collection:share` / `collection:manage` | Create collections; share them; change the schema or settings of ones you can edit. |

@@ -120,6 +120,7 @@ When asked to do one, say what needs doing and point to the screen (most are in
   none of them applies, a step that sends, changes or deletes something runs
   without asking. A destructive step with no approval before it gives a warning
   and can still be published.
+  [What makes a step wait](../elaichi-automations/references/authoring.md#what-makes-a-step-wait-for-a-person).
 - **To make every workflow ask before a kind of action**, such as deletes, an
   admin adds a rule in **Governance → Rules** that covers workflows. Payments
   ask by default.

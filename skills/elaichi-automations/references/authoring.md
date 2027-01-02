@@ -273,7 +273,8 @@ without a yes: no `run_if`, and `error_handling: fail`, `on_reject: stop` and
 `on_expire: fail` (or those three left out). One inside a branch or a parallel
 arm covers only the later steps there. An `approve` step cannot sit inside a
 `foreach`, and the draft cannot be published with one there: put it before the
-loop and approve the whole batch once.
+loop and approve the whole batch once. A step it does not cover can still be
+stopped by [the other things in the list](#what-makes-a-step-wait-for-a-person).
 
 ## Issues
 
