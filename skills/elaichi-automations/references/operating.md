@@ -48,7 +48,9 @@ in the console, on the run's page.
 
 An `approve` step parks the run until a person answers. The approval goes to
 the named approvers in Elaichi, and by Slack and email unless the step turns
-those off.
+those off. A run can also wait for an approval its definition does not show:
+the organization's payment policy or rules, or an agent's own rules, asked for
+it ([What makes a step wait](./authoring.md#what-makes-a-step-wait-for-a-person)).
 
 - `automation.approval.list` lists them. `scope: assigned` (the default) is
   what the caller may answer; `scope: visible` adds every approval on an
@@ -126,17 +128,31 @@ can be given to the sender before the first publish.
 
 ## Usage limits
 
-Admins can cap runs, steps, tool calls, agent tokens, fetches and
-notifications. A run that meets a limit waits until the limit resets or is
-raised, or fails with `usage_limit_reached`.
+These can hold a workflow's runs. The limits are set in the console; no
+operation changes them.
+
+| Limit | Where | Who can set it |
+|---|---|---|
+| One workflow's run time a month, in minutes | The workflow → **Details** tab → Usage → **Set a limit** | `spend:manage` |
+| The organization's monthly usage budget, on paid Black only | **Settings → Billing** → Usage budget | `billing:manage` |
+| An agent's budget a month: run minutes, estimated AI cost, or both. It holds the agent's own workflows | The agent → **Settings** → **Budget** | Whoever can manage the agent |
+| The Black trial's allowance: 1,000 run minutes a month | Not a setting. It ends when Black is bought or the month resets | Nobody |
+
+At its own limit, only that workflow waits. At an agent's budget, the agent
+waits. At the usage budget, new runs wait or nothing stops, whichever the budget
+says. A held run waits until the limit resets or is raised, or fails with
+`usage_limit_reached`.
 
 - `automation.usage.get` (`period`: `day` or `month`) shows one workflow's
   use against its limits, with `hit` when a limit is holding runs. Say in plain
   words what is held and until when.
-- Limits are changed in **Governance → Spend** in the console. No operation
-  changes them.
+- Older limits on runs, steps, tool calls, agent tokens, fetches or
+  notifications may still be listed. Once the organization bills by use they
+  show `active: false`, and neither hold runs nor alert.
 
-The plan sets a floor under these. Black includes 1,000 run minutes and 1
+Guide: [Spend and payment approvals](https://elaichi.ai/docs/guides/settings/spend-and-payment-approvals#limit-your-black-usage)
+
+The plan sets what is included. Black includes 1,000 run minutes and 1
 GB-month of storage a month; beyond that a paid Black organization is billed
 $0.02 per run minute and $5 per GB-month. A trial has no billing, so it stops at
 the allowance instead until Black is bought.
@@ -169,8 +185,8 @@ The person's consent decides which operations your connection may call:
 - `automation.run`, `automation.dry_run`, `automation.publish`,
   `automation.enable` and `automation.session.continue` reach connected tools,
   so they also need connected-tool access.
-- A connection limited to chosen toolboxes can run or publish only an
-  workflow whose steps stay inside those toolboxes. A `call_synthetic_tool`
+- A connection limited to chosen toolboxes can test, publish, turn on or run
+  only a workflow whose steps stay inside those toolboxes. A `call_synthetic_tool`
   step is refused on such a connection.
 
 See **elaichi-mcp** for reading a scope refusal.

@@ -126,9 +126,9 @@ Write operations need the `mcp:write` scope. Deleting anything needs
 `mcp:destructive`, which is never granted by default. See **elaichi-mcp** for
 scopes.
 
-In the Elaichi agent (inside the app), writes follow the organization's
+In Ask Elaichi (inside the app), writes follow the organization's
 approval settings, but deleting, publishing a dashboard and discarding a
-draft ask the person fresh every time. The agent's
+draft ask the person fresh every time. Its
 edits to a dashboard draft or a knowledge document can be undone.
 
 ## Who can do what

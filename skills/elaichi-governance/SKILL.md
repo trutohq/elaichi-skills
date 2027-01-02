@@ -1,6 +1,6 @@
 ---
 name: elaichi-governance
-description: Decide and explain who can reach what in Elaichi — the eight built-in roles and 58 permissions, custom roles, restrictions that allow or block connectors and tools, access requests, approvals, the audit log, SSO, SCIM, verified domains and offboarding, and explaining why an action was refused. Use when someone asks who can do what, what a role grants, how access requests or approvals work, how to read the audit log, how to set up SSO, SCIM or domains, or how to offboard someone.
+description: Decide and explain who can reach what in Elaichi — the eight built-in roles and 63 permissions, custom roles, restrictions that allow or block connectors and tools, access requests, approvals, the audit log, SSO, SCIM, verified domains and offboarding, and explaining why an action was refused. Use when someone asks who can do what, what a role grants, how access requests or approvals work, how to read the audit log, how to set up SSO, SCIM or domains, or how to offboard someone.
 ---
 
 # Governance
@@ -75,7 +75,7 @@ entry shows `restricted: true` with `restricted_by` (`role` or `user`). A
 refused call says it is restricted "for your role" or "for your account" and
 carries `request_access`, the exact arguments for an access request.
 
-**No AI surface can change a restriction.** MCP clients and the Elaichi agent can
+**No AI surface can change a restriction.** MCP clients and Ask Elaichi can
 only read them, with `restriction:view`.
 
 Truth table, enforcement points, self-dealing refusals and policy design:
@@ -89,8 +89,8 @@ arguments exactly as given, then tell the person an admin has to approve it.
 
 **Deciding happens only in the console**, under **Governance → Access
 requests**, by someone with `member:manage` who confirms it is them. No MCP
-client and no Elaichi agent can approve or deny a request, and nobody decides
-their own.
+client can approve or deny a request, Ask Elaichi cannot either, and nobody
+decides their own.
 
 Approving a restriction request for a connector, or a tool that names its
 connector, creates an **access grant** for that one person. It lifts exactly
@@ -112,13 +112,22 @@ When asked to do one, say what needs doing and point to the screen (most are in
 
 - **MCP clients**: the scopes granted on the consent screen are the standing
   approval. Elaichi adds no per-call prompt over MCP.
-- **The Elaichi agent**: writes stop at an approval card, and deletes ask every
+- **Ask Elaichi**: writes stop at an approval card, and deletes ask every
   time.
-- **Workflows**: every destructive step needs an `approve` step before it.
+- **Workflows**: an `approve` step is the author's way to ask. The
+  organization's payment policy (**Settings → Payment approvals**) and its rules
+  (**Governance → Rules**), or an agent's own rules, can also ask or block. When
+  none of them applies, a step that sends, changes or deletes something runs
+  without asking. A destructive step with no approval before it gives a warning
+  and can still be published.
+- **To make every workflow ask before a kind of action**, such as deletes, an
+  admin adds a rule in **Governance → Rules** that covers workflows. Payments
+  ask by default.
 
 There is no admin-written rule today that pauses a whole class of AI client
-writes for an approver. To hold clients back, use restrictions and consent
-scopes. Details: [Oversight](./references/oversight.md#approvals).
+writes for an approver: Governance → Rules covers agents and workflows, not
+calls an MCP client makes itself. To hold clients back, use restrictions and
+consent scopes. Details: [Oversight](./references/oversight.md#approvals).
 
 ## The audit log
 
@@ -128,8 +137,8 @@ scopes. Details: [Oversight](./references/oversight.md#approvals).
   it shows the whole organization. Without it, a person sees their own events
   plus events on connections they own or can edit.
 - **Every row carries `actor_kind`.** A call from an MCP client is recorded as
-  the **person** (`user`) with surface `mcp` and the client named. The Elaichi
-  agent is `ai_assistant`, a workflow is `automation`, Elaichi support is
+  the **person** (`user`) with surface `mcp` and the client named. Ask
+  Elaichi is `ai_assistant`, a workflow is `automation`, Elaichi support is
   `staff`.
 - Tool call rows record what was called, on which account, how it was approved
   and what it touched, but not argument values.
@@ -142,8 +151,8 @@ work on every plan. Details: [Oversight](./references/oversight.md).
 ## SSO, SCIM, domains and offboarding
 
 - **Verified domains** (**Settings → Domains**, `org:manage`): prove an email
-  domain by DNS TXT record. New users on it can auto-join, and it can route to
-  an SSO connection.
+  domain by DNS TXT record. People who sign in with that email can choose to
+  join without an invite, and the domain can route to an SSO connection.
 - **SSO** (**Settings → SSO and SCIM**, `sso:manage`; Gold or Black): SAML or OIDC. **Enforced**
   SSO refuses every other sign-in method for addresses on its verified domain.
   Removing the domain switches enforcement off.
@@ -189,7 +198,7 @@ a reason**, because hiding it would make a real list look cut short.
 
 | Document | Topics |
 |---|---|
-| [Roles and permissions](./references/permissions.md) | All 58 permissions with meanings, the eight roles and what each holds, custom roles, sharing levels, teams |
+| [Roles and permissions](./references/permissions.md) | All 63 permissions with meanings, the eight roles and what each holds, custom roles, sharing levels, teams |
 | [Restrictions and access requests](./references/restrictions.md) | Layers, allow versus block, the empty-set truth table, enforcement points, what a restricted tool looks like, access grants |
 | [People and identity](./references/identity.md) | App-only actions, joining, verified domains, SSO, SCIM, group mappings, offboarding, support access |
 | [Oversight](./references/oversight.md) | The audit log and `actor_kind`, logging destinations, notifications, approvals, spend |
