@@ -1,6 +1,6 @@
 ---
 name: elaichi-governance
-description: Decide and explain who can reach what in Elaichi — the eight built-in roles and 58 permissions, custom roles, restrictions that allow or block connectors and tools, access requests, approvals, the audit log, SSO, SCIM, verified domains and offboarding, and explaining why an action was refused. Use when someone asks who can do what, what a role grants, how access requests or approvals work, how to read the audit log, how to set up SSO, SCIM or domains, or how to offboard someone.
+description: Decide and explain who can reach what in Elaichi — the eight built-in roles and 63 permissions, custom roles, restrictions that allow or block connectors and tools, access requests, approvals, the audit log, SSO, SCIM, verified domains and offboarding, and explaining why an action was refused. Use when someone asks who can do what, what a role grants, how access requests or approvals work, how to read the audit log, how to set up SSO, SCIM or domains, or how to offboard someone.
 ---
 
 # Governance
@@ -198,7 +198,7 @@ a reason**, because hiding it would make a real list look cut short.
 
 | Document | Topics |
 |---|---|
-| [Roles and permissions](./references/permissions.md) | All 58 permissions with meanings, the eight roles and what each holds, custom roles, sharing levels, teams |
+| [Roles and permissions](./references/permissions.md) | All 63 permissions with meanings, the eight roles and what each holds, custom roles, sharing levels, teams |
 | [Restrictions and access requests](./references/restrictions.md) | Layers, allow versus block, the empty-set truth table, enforcement points, what a restricted tool looks like, access grants |
 | [People and identity](./references/identity.md) | App-only actions, joining, verified domains, SSO, SCIM, group mappings, offboarding, support access |
 | [Oversight](./references/oversight.md) | The audit log and `actor_kind`, logging destinations, notifications, approvals, spend |

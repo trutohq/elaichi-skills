@@ -111,8 +111,8 @@ What an admin can use to make workflows ask, whoever builds them:
   all workflows ask before deletes, add a rule here. Reading needs
   `restriction:view`, changing needs `restriction:manage`. Rules do not reach
   calls an AI client makes itself.
-- **An agent's own settings**: its rules, and **Without asking**, which starts
-  at asking before each action in a connected app.
+- **An agent's own settings**: its rules, and **Without asking**. A new agent
+  asks before it changes or sends anything in a connected app; reads do not ask.
 
 What an admin can use today to hold AI clients back:
 

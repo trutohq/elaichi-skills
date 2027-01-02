@@ -15,19 +15,19 @@ Guest ⊂ Member ⊂ Team Admin ⊂ People Admin ⊂ Org Admin ⊂ Org Owner
 | Role | Seat | Holds |
 |---|---|---|
 | **Guest** | Free | `connector:view` only (1) |
-| **Member** | Billable | The everyday set (23), listed below |
-| **Team Admin** | Billable | Member plus `team:manage` (24) |
-| **People Admin** | Billable | Team Admin plus `member:manage` (25) |
-| **Org Admin** | Billable | Every permission except `billing:manage` and `org:delete` (56 of 58) |
-| **Org Owner** | Billable | All 58 |
+| **Member** | Billable | The everyday set (26), listed below |
+| **Team Admin** | Billable | Member plus `team:manage` (27) |
+| **People Admin** | Billable | Team Admin plus `member:manage` (28) |
+| **Org Admin** | Billable | Every permission except `billing:manage` and `org:delete` (61 of 63) |
+| **Org Owner** | Billable | All 63 |
 
 **Member** holds: `connector:view`, `connection:create`, `connection:share`,
 `template:create`, `template:share`, `toolbox:create`, `toolbox:share`,
 `team:create`, `tool:execute`, `api_token:create`, `automation:create`,
 `automation:share`, `automation:publish`, `collection:create`,
-`collection:share`, `dashboard:create`, `dashboard:share`, `dashboard:publish`,
-`knowledge:create`, `knowledge:share`, `bundle:create`, `bundle:share`,
-`bundle:install`.
+`collection:share`, `collection:unlock`, `dashboard:create`, `dashboard:share`,
+`dashboard:publish`, `knowledge:create`, `knowledge:share`, `agent:create`,
+`agent:share`, `bundle:create`, `bundle:share`, `bundle:install`.
 
 Two stand outside the chain, both free seats:
 
@@ -52,11 +52,11 @@ Two stand outside the chain, both free seats:
 
 ## The permission catalog
 
-58 permissions. The console's label is in brackets.
+63 permissions. The console's label is in brackets.
 
 Some families appear in the role editor only when the organization has the
 feature: the workflow family (`automation:*`, `collection:*`, `dashboard:*`,
-`knowledge:*`, `spend:*`) only where workflows are turned on, and `bundle:*`
+`knowledge:*`, `agent:*`, `spend:*`) only where workflows are turned on, and `bundle:*`
 (apps) only when apps are available. A role can still store them.
 
 ### Organization
@@ -82,7 +82,7 @@ feature: the workflow family (`automation:*`, `collection:*`, `dashboard:*`,
 | Permission | Meaning |
 |---|---|
 | `connector:view` (Browse connectors) | See the connector catalog. |
-| `connector:create` (Create connectors) | Author custom connectors. **High trust** (see below), one of three with `dashboard:publish` and `bundle:share_external`. |
+| `connector:create` (Create connectors) | Author custom connectors. **High trust** (see below), one of five with `dashboard:publish`, `bundle:share_external`, `collection:unlock` and `collection:erase`. |
 | `connector:share` (Share connectors) | Share custom connectors with teams or everyone. |
 | `connector:manage` (Manage connectors) | Edit or delete other members' custom connectors, and set the organization's own OAuth app for a connector. |
 
@@ -152,7 +152,7 @@ connection stays private from every permission holder, Org Owner included.
 | `notification:view` (View notification destinations) | See notification destinations. |
 | `notification:manage` (Manage notification destinations) | Send organization events to Slack or email. |
 
-### Workflows, collections, dashboards and knowledge
+### Workflows, collections, dashboards, knowledge and agents
 
 | Permission | Meaning |
 |---|---|
@@ -161,9 +161,14 @@ connection stays private from every permission holder, Org Owner included.
 | `automation:share` | Share workflows. |
 | `automation:manage` | Everything above, plus reach workflows beyond the ones you own or can edit. |
 | `collection:create` / `collection:share` / `collection:manage` | Create collections; share them; change the schema or settings of ones you can edit. |
+| `collection:unlock` (Unlock records) | Unlock a record, take off or loosen a table's lock, or move its closed date back, in a collection you own or can edit. Asks for a reason. **High trust.** |
+| `collection:erase` (Erase records for good) | Erase a record with its history and files, in a collection you own or can edit. Works on a locked record and cannot be undone. **High trust.** Org Owner and Org Admin only, unless a custom role includes it. |
 | `dashboard:create` / `dashboard:share` / `dashboard:manage` | Create dashboards; share them; change ones you can edit. |
 | `dashboard:publish` | Publish a dashboard you can edit to a public link. **High trust.** Works only after an admin turns public links on for the organization (off by default, needs `org:manage`). |
 | `knowledge:create` / `knowledge:share` / `knowledge:manage` | Create knowledge bases; share them; change ones you can edit. |
+| `agent:create` (Create agents) | Create agents, and change the ones you own or can edit: what they are made of, their settings, and whether they are on. |
+| `agent:share` (Share agents) | Share agents with members, teams or everyone. |
+| `agent:manage` (Manage agents you have access to) | Change an agent you own or can edit, without creating new ones. |
 
 The `:manage` permissions here, like every other, do not reach a resource you
 hold no grant on. More in

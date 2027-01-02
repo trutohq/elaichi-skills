@@ -162,7 +162,7 @@ Guest ⊂ Member ⊂ Team Admin ⊂ People Admin ⊂ Org Admin ⊂ Org Owner
 
 Two more sit off the chain: **Billing Admin** (billing and spend only) and
 **Auditor** (read-only visibility). Roles are exclusive — exactly one per
-person — and an admin can define custom roles from the catalog of 58
+person — and an admin can define custom roles from the catalog of 63
 permissions.
 
 Guest, Billing Admin and Auditor lack `tool:execute`, so their MCP clients get

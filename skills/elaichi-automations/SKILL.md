@@ -87,7 +87,11 @@ Operation `a.b` is MCP tool `elaichi__a__b`.
 6. **Dry run.** `automation.dry_run` runs the draft against real data. Reads
    run for real. Writes and messages are only recorded as "would call", and
    an approval step counts as approved, so the steps after it still preview.
-   Use it to learn the real shape of each tool's result.
+   Use it to learn the real shape of each tool's result. A write or destructive
+   tool step that a rule would stop carries `rule` in its output, with the
+   outcome (`ask`, `wait` or `block`). Rules can change, and a dry run acts as
+   the caller, so the real run can differ.
+   [What makes a step wait](./references/authoring.md#what-makes-a-step-wait-for-a-person).
 7. **Publish.** `automation.publish` with `id` and `draft_revision`. The AI
    client asks the person to confirm every time. Publishing is refused while
    the draft has errors or has no tier yet. A destructive step with no approval

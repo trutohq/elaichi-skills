@@ -129,7 +129,7 @@ has a **Help** button that opens its own guide.
 
 ## Facts worth quoting
 
-58 permissions · 8 predefined roles plus custom roles · restrictions set on a
+63 permissions · 8 predefined roles plus custom roles · restrictions set on a
 role or on one person, where a person's own rule can only narrow what their
 role allows · restrictions checked everywhere a tool is listed, connected,
 saved or run, down to the outbound request · data placement in three regions

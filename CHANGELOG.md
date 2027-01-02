@@ -64,6 +64,10 @@ Dates are `YYYY-MM-DD`.
     on a workflow's Details tab and in an agent's Settings, each with who can
     change it. They are no longer under Governance.
   - Approvers decide in Elaichi or in Slack. The email only links there.
+  - There are 63 permissions, not 58. The list adds `agent:create`,
+    `agent:share`, `agent:manage`, `collection:unlock` and `collection:erase`,
+    and the role counts are current.
+  - A dry run shows which write or destructive tool steps a rule would stop.
 - The app map links the guides for workflows, approvals, runs, collections,
   dashboards, knowledge, files, access requests and payment approvals.
 

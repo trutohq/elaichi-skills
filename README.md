@@ -152,7 +152,7 @@ Because every call travels through Elaichi:
 - **Synthetic tools** — chain several calls into one tool an agent calls once
 - **Delegated execution** — share a toolbox and colleagues run your accounts
   without ever seeing a credential
-- **58 permissions, 8 predefined roles** plus unlimited custom roles, per-tool
+- **63 permissions, 8 predefined roles** plus unlimited custom roles, per-tool
   restrictions, and an append-only audit log — all of it applying over MCP too
 - **SSO, SCIM and directory group mapping**
 - **Three plans** — Personal (free, for one person), Gold and Black, each
